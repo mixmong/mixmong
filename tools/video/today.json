@@ -1,1 +1,29 @@
-{"at":"2026-12-30","items":[]}
+{
+ "at": "2026-12-31",
+ "items": [
+  {
+   "date": "2026-12-31",
+   "name": "패션쇼 맨 앞줄에서 눈 맞추기",
+   "desc": "어두운 패션쇼 객석에서 카메라가 한 사람만 찾아 천천히 다가갑니다. 눈이 마주치면 살짝 웃고, 카메라는 다시 멀어집니다. 길이는 10초를 권하며, 본인이나 허락받은 성인의 사진을 쓰세요.",
+   "fit": "인물 사진, 반려동물, 패션·뷰티 브랜드",
+   "person": "Use @Image1 as the exact appearance reference for the main subject: same face, hairstyle or fur, outfit, colors and proportions.\n\nOne continuous vertical shot inside a dark runway hall. @Image1 is seated in the middle of the front row, slightly right of center. The neighbors are unrecognizable adults in dark clothes, soft and out of focus. A band of cool white light from the runway falls across the subject while the rows behind sink into black. In the near foreground, the blurred hem of a long coat sweeps past the lens and clears the view.\n\nAt first the subject follows the show with calm eyes, unaware of the camera. Breathing, small shoulder shifts and reflected runway light keep the figure alive. As the lens closes in, the subject senses it, turns the eyes and then the head, and looks straight into the camera. A beat of stillness, one natural blink, then a small half-smile on one side of the mouth. If @Image1 is an animal, it tilts its head and pricks its ears instead of smiling. Then the subject calmly looks back to the runway.\n\nCamera: distant telephoto view from across the runway with a faint handheld sway. One slow, unbroken zoom from a wide seated view to a close-up of face and shoulders, a short hold on the eye contact, then a zoom back out along the same line to the opening framing.\n\nSound: a low muffled bass beat, soft heel steps, fabric brushing past, a quiet crowd murmur. No dialogue.\n\nNo cuts, no duplicated limbs, no face change, no redesign of @Image1, no real celebrities, no brand logos, no text, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2026-12-31",
+   "name": "라벨 글자 지키며 제품 보여 주기",
+   "desc": "제품 사진 3장으로 라벨 글자가 바뀌지 않도록 잡아 주는 광고 영상입니다. 정면, 30도 각도, 글자 확대 순서로 올리고, 문장 속 [LABEL TEXT]를 실제 라벨 글자로 바꾸세요. 길이는 6초를 권합니다.",
+   "fit": "화장품·향수·식품 패키지, 로고 새긴 굿즈, 상세페이지 첫 화면",
+   "object": "Use @Image1, @Image2 and @Image3 as three views of one and the same product. @Image1 is the front view and sets the overall shape and colors. @Image2 is the 30-degree view and sets the depth and side surfaces. @Image3 is the lettering close-up and sets every character on the label.\n\nLocked for the whole video: silhouette, proportions, cap or lid, material, colors, label position, and the lettering, which reads exactly \"[LABEL TEXT]\". The letters stay sharp, correctly spelled and fixed to the surface. They never move, melt, blur or get redrawn.\n\nVertical framing, one continuous shot. The product stands on a pale stone surface against a plain warm-grey background with soft window light from the left.\n\n0-2 seconds: the product is still, front side to the camera, while a soft band of light travels slowly across the label.\n2-4 seconds: the product turns smoothly about 30 degrees, no further than the angle in @Image2, so the lettering is always readable.\n4-6 seconds: it turns back to the front and stops. The last second is completely still.\n\nCamera: a very slow push-in toward the label, no shake.\n\nSound: quiet room tone and a faint turn on stone. No dialogue, no music.\n\nNo cuts, no hands covering the label, no extra props, no redesign of the product, no added text, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2026-12-31",
+   "name": "올해의 나와 새해의 나 악수하기",
+   "desc": "비 내리는 왼쪽의 올해 나와 해 뜨는 오른쪽의 새해 내가 가운데서 악수합니다. 올해의 나는 빗속으로 떠나고 새해 하늘에 불꽃이 오릅니다. 길이는 10초를 권하며, 2026과 2027 숫자는 편집 앱에서 넣으세요.",
+   "fit": "인물 사진, 직접 만든 캐릭터, 연말연시 인사, 브랜드 회고",
+   "person": "Use @Image1 as the exact appearance reference for one adult person who appears twice: same face, hairstyle, body and proportions in both versions.\n\nOne continuous vertical shot on a long wet wooden pier at sea. The frame is split by weather, not by a line. The left half is a cold blue-grey storm with slanting rain. The right half is a calm golden sunrise with warm mist. The two skies blend softly in the center.\n\nFrom the left walks last year's self, in a dark rain-soaked coat with tired shoulders. From the right walks next year's self, in a clean light-colored coat, relaxed and upright. They stop face to face in the middle, hold each other's gaze, then shake hands in gentle slow motion. Raindrops on the joined hands catch the golden light. Last year's self gives a small thankful nod, lets go, turns around and walks back into the rain until the dark swallows the figure. The storm fades after them and sunrise fills the whole frame. Next year's self turns to the camera and smiles as distant fireworks open over the water.\n\nCamera: begin wide with both figures small, push in slowly to the handshake at waist height, then rise and pull back for the fireworks.\n\nSound: heavy rain on the left easing into calm waves, one deep breath, distant fireworks. No dialogue.\n\nExactly two figures, each with two arms and five fingers per hand. No cuts, no duplicated limbs, no merged hands, no redesign of @Image1, no numbers, no text, no watermark.",
+   "checked": false
+  }
+ ]
+}
