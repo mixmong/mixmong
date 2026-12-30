@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muse용 AI 영상 프롬프트 · MIX MONG 믹스몽</title>
+<title>AI 영상 프롬프트 · MIX MONG 믹스몽</title>
 <meta name="description" content="점토, 브릭, 꽃잎, 액체 금속. 마음에 드는 변신 스타일을 고르면 Muse에 최적화된 AI 영상 프롬프트를 바로 복사할 수 있습니다.">
 <link rel="canonical" href="https://mix-mong.vercel.app/video">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Muse용 AI 영상 프롬프트 · MIX MONG 믹스몽">
+<meta property="og:title" content="AI 영상 프롬프트 · MIX MONG 믹스몽">
 <meta property="og:description" content="사진 한 장이 점토로, 브릭으로, 꽃잎으로 만들어지는 Muse용 영상 프롬프트 8가지.">
 <meta property="og:url" content="https://mix-mong.vercel.app/video">
 <meta property="og:image" content="https://mix-mong.vercel.app/assets/works/logo-mixmong.jpg">
@@ -61,7 +61,7 @@ footer.w{padding-top:32px;padding-bottom:60px;color:var(--mut);font-size:14.5px}
 <header class="top"><div class="w"><a href="/" aria-label="MIX MONG 홈페이지로"><img src="/checklist/img/logo.png" alt="MIX MONG"></a><button class="btn share" type="button">링크 보내기</button></div></header>
 <main class="w">
 <section class="hero" id="pick">
-  <h1>Muse용<br>AI 영상 프롬프트</h1>
+  <h1>AI 영상 프롬프트</h1>
   <p class="lead">사진 한 장이 점토로, 브릭으로, 꽃잎으로 만들어지는 영상을 시도해 보세요. 스타일을 고르면 붙여 넣을 문장이 나옵니다.</p>
   <p class="mu"><b>이 프롬프트는 Muse에 최적화되어 있습니다.</b> Meta의 영상 AI인 Muse Video 2의 공식 안내에 맞춰 사진 지정, 화면 움직임, 소리까지 적었습니다.</p>
   <div class="pick">
@@ -184,7 +184,7 @@ $('#o').oninput=draw;
 $('#cp').onclick=function(){copy($('#tx').textContent,cur===3?'복사했어요. Muse에 붙여 넣으세요':'복사했어요. Muse에 사진과 함께 넣으세요')};
 SHOP.forEach(function(r){var li=document.createElement('li'),p=document.createElement('span');p.textContent=r[0];li.appendChild(p);r[1].forEach(function(i){li.appendChild(btn(S[i].n+' 보기','btn',function(){go(i);$('#pick').scrollIntoView();$('#sty').children[i].focus({preventScroll:true})}))});$('#shop').appendChild(li)});
 FIX.forEach(function(f){var li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=f[0];p.textContent=f[1];li.appendChild(b);li.appendChild(p);li.appendChild(btn('문장 복사하기','btn',function(){copy(f[2],'복사했어요. 맨 끝에 붙이세요')}));$('#fix').appendChild(li)});
-all('.share').forEach(function(b){b.onclick=function(){var u='https://mix-mong.vercel.app/video';if(navigator.share)navigator.share({title:'Muse용 AI 영상 프롬프트 · MIX MONG',url:u}).catch(function(e){if(e.name!=='AbortError')copy(u,'링크를 복사했어요')});else copy(u,'링크를 복사했어요')}});
+all('.share').forEach(function(b){b.onclick=function(){var u='https://mix-mong.vercel.app/video';if(navigator.share)navigator.share({title:'AI 영상 프롬프트 · MIX MONG',url:u}).catch(function(e){if(e.name!=='AbortError')copy(u,'링크를 복사했어요')});else copy(u,'링크를 복사했어요')}});
 $('#lk').onclick=function(){copy($('#lt').textContent,'복사했어요. 프롬프트 맨 앞에 붙이세요')};
 draw();
 function el(g,c,x){var e=document.createElement(g);if(c)e.className=c;if(x)e.textContent=x;return e}
