@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 영상 프롬프트 고르기 · MIX MONG 믹스몽</title>
+<meta name="description" content="점토, 브릭, 꽃잎, 액체 금속. 마음에 드는 변신 스타일을 고르면 사진 한 장으로 만드는 AI 영상 프롬프트를 바로 복사할 수 있습니다.">
+<link rel="canonical" href="https://mix-mong.vercel.app/video">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 영상 프롬프트 고르기 · MIX MONG 믹스몽">
+<meta property="og:description" content="사진 한 장이 점토로, 브릭으로, 꽃잎으로 만들어지는 영상 프롬프트 8가지.">
+<meta property="og:url" content="https://mix-mong.vercel.app/video">
+<meta property="og:image" content="https://mix-mong.vercel.app/assets/works/logo-mixmong.jpg">
+<link rel="icon" href="/assets/brand/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#F6F3EE;--ink:#222831;--mut:#56606C;--line:#CBD6DF;--blue:#2F6F9F;--mist:#DCEAF2;--yel:#F3DE9A;--night:#141B27}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:60px}.top img{height:30px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.y{background:var(--yel);border-color:var(--yel)}
+section{padding:56px 0 0}.hero{padding-top:44px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.22;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.3;letter-spacing:-.02em;font-weight:800;margin-bottom:12px}
+.lead{margin-top:16px;color:var(--mut);font-size:18px;max-width:34em}
+.pick{margin-top:28px;display:grid;gap:20px}
+@media(min-width:860px){.pick{grid-template-columns:360px 1fr;align-items:start}.stage{position:sticky;top:80px}}
+.stage{background:var(--night);color:#fff;border-radius:26px;padding:20px;text-align:center}
+.stage svg{display:block;width:100%;height:auto;max-height:300px}
+@media(min-width:860px){.stage svg{max-height:430px}}
+.stage p{font-weight:700}
+.rise{animation:rise 5s cubic-bezier(.4,0,.3,1) infinite}@keyframes rise{0%{transform:translateY(270px)}65%,100%{transform:translateY(0)}}
+.sty{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sty button,.seg button{min-height:52px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;text-align:left;line-height:1.35}
+.sty button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.res{margin-top:24px}.res h3{font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.02em}.res .fit{margin-top:10px;color:var(--mut)}
+.seg{display:flex;gap:8px;margin-top:18px}.seg button{flex:1;text-align:center}
+.ob{margin-top:14px}.ob label{display:block;font-weight:700;margin-bottom:6px}.ob input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:10px 16px;font-size:17px;background:#fff}
+.pr{margin-top:18px;background:var(--mist);border-radius:18px;padding:18px}
+.pr pre{margin:12px 0 0;white-space:pre-wrap;word-break:normal;font:14.5px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;max-height:260px;overflow:auto}
+.pr mark{background:var(--yel);color:inherit;border-radius:4px;padding:0 3px}
+.go,.fix,.shop{list-style:none;padding:0;margin-top:22px}
+.go li,.shop li{padding:18px 0;border-top:1px solid var(--line)}.go b,.fix b{display:block;font-size:19px}
+.go{counter-reset:n}.go li{counter-increment:n;display:grid;grid-template-columns:40px 1fr}.go li::before{content:counter(n);font-size:24px;font-weight:800;color:var(--blue);line-height:1.3}
+.shop li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.shop span{flex:1 1 220px;font-weight:700}.shop .btn{min-height:44px}
+.fix{display:grid;gap:12px}@media(min-width:760px){.fix{grid-template-columns:1fr 1fr}}.fix li{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}.fix p{color:var(--mut);margin:4px 0 14px;flex:1}
+.td{display:grid;gap:16px;margin:22px 0 16px}.td article{background:#fff;border-radius:24px;padding:clamp(20px,4.6vw,32px)}.td .m{font-size:15px;color:var(--mut)}.td .m b{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--yel);color:var(--ink);font-size:14px}.td .m b.ok{background:var(--mist)}.td h3{font-size:22px;line-height:1.4;font-weight:800;margin:4px 0 6px}.td .f{color:var(--mut);margin-top:6px}.td .bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.td details{margin-top:14px}.td summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}.td pre{margin:4px 0 14px;padding:16px;border-radius:14px;background:var(--mist);white-space:pre-wrap;word-break:normal;font:14.5px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif}
+.dot{padding-left:1.2em;margin-top:16px}.dot li{margin-top:10px}
+.end{margin-top:60px;background:var(--night);color:#fff;border-radius:26px;padding:clamp(26px,6vw,44px)}.end p{color:#C6D0DC;margin-bottom:22px}.end .btn{margin:0 8px 8px 0}
+footer.w{padding-top:32px;padding-bottom:60px;color:var(--mut);font-size:14.5px}footer a{display:inline-block;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid #fff;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rise{animation:none;transform:translateY(130px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a href="/" aria-label="MIX MONG 홈페이지로"><img src="/checklist/img/logo.png" alt="MIX MONG"></a><button class="btn share" type="button">링크 보내기</button></div></header>
+<main class="w">
+<section class="hero" id="pick">
+  <h1>사진 한 장이<br>무엇으로 만들어질까요?</h1>
+  <p class="lead">스타일을 고르면 영상 AI에 붙여 넣을 문장이 나옵니다. 사진과 함께 넣으면 발끝부터 차곡차곡 만들어지는 짧은 영상을 시도해 볼 수 있습니다.</p>
+  <div class="pick">
+    <div class="stage">
+      <svg viewBox="0 0 200 290" role="img" aria-label="고른 재질이 아래에서 위로 차오르는 그림">
+        <defs>
+          <g id="man"><circle cx="100" cy="50" r="30"/><rect x="64" y="86" width="72" height="96" rx="28"/><rect x="42" y="92" width="24" height="88" rx="12" transform="rotate(14 54 96)"/><rect x="134" y="24" width="24" height="90" rx="12" transform="rotate(16 146 110)"/><rect x="68" y="150" width="29" height="118" rx="13"/><rect x="103" y="150" width="29" height="118" rx="13"/></g>
+          <g id="obj"><rect x="78" y="22" width="44" height="36" rx="7"/><rect x="86" y="50" width="28" height="44"/><rect x="54" y="84" width="92" height="184" rx="22"/></g>
+          <mask id="m"><use id="mu" href="#man" fill="#fff"/></mask>
+          <pattern id="p0" width="46" height="40" patternUnits="userSpaceOnUse"><path fill="#A8A29A" d="M0 0h46v40H0z"/><ellipse cx="12" cy="11" rx="10" ry="6" fill="#BDB7AE"/><ellipse cx="34" cy="28" rx="9" ry="7" fill="#928C84"/></pattern>
+          <pattern id="p1" width="44" height="34" patternUnits="userSpaceOnUse"><path fill="#141B27" d="M0 0h44v34H0z"/><path fill="#D9604C" d="M1 5h20v11H1z"/><path fill="#F3DE9A" d="M23 5h20v11H23z"/><path fill="#5797C5" d="M1 22h20v11H1z"/><path fill="#7FA36B" d="M23 22h20v11H23z"/><path fill="#D9604C" d="M5 1h5v4H5zM12 1h5v4h-5z"/><path fill="#F3DE9A" d="M27 1h5v4h-5zM34 1h5v4h-5z"/><path fill="#5797C5" d="M5 18h5v4H5zM12 18h5v4h-5z"/><path fill="#7FA36B" d="M27 18h5v4h-5zM34 18h5v4h-5z"/></pattern>
+          <pattern id="p2" width="200" height="290" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h200v75H0z"/><path d="M0 12l200-9M0 30l200-9M0 48l200-9M0 66l200-9" stroke="#222831" stroke-width="3"/><path fill="url(#p1)" d="M0 75h200v70H0z"/><path fill="#F0A35E" d="M0 145h200v70H0z"/><path d="M0 152l200 12M0 170l200-10M0 182l200 12M0 204l200-10" stroke="#D9604C" stroke-width="6" stroke-dasharray="22 3 9 4"/><path fill="url(#p0)" d="M0 215h200v75H0z"/></pattern>
+          <pattern id="p3" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#5797C5" d="M0 0h14v14H0z"/><circle cx="7" cy="7" r="3" fill="#F3DE9A"/></pattern>
+          <pattern id="p4" width="36" height="32" patternUnits="userSpaceOnUse"><path fill="#E58FA3" d="M0 0h36v32H0z"/><ellipse cx="10" cy="9" rx="10" ry="5" fill="#F9D5DA" transform="rotate(30 10 9)"/><ellipse cx="27" cy="15" rx="9" ry="5" fill="#F3B4BF" transform="rotate(-35 27 15)"/><ellipse cx="13" cy="25" rx="9" ry="4" fill="#FFF1EC" transform="rotate(-12 13 25)"/></pattern>
+          <linearGradient id="p5" x1="0" x2="1" y1="0" y2=".35"><stop offset="0" stop-color="#6E7B8B"/><stop offset=".28" stop-color="#F4F8FB"/><stop offset=".42" stop-color="#8794A3"/><stop offset=".58" stop-color="#FFF"/><stop offset=".75" stop-color="#5C6877"/><stop offset="1" stop-color="#DDE5EC"/></linearGradient>
+          <pattern id="p6" width="40" height="26" patternUnits="userSpaceOnUse"><path fill="#C3CEDA" d="M0 0h40v26H0z"/><path d="M0 24q20-16 40 0" fill="none" stroke="#C99A2E" stroke-width="4"/><path fill="#8FA0B2" d="M0 0h40v4H0z"/></pattern>
+          <pattern id="p7" width="200" height="72" patternUnits="userSpaceOnUse"><path fill="#5797C5" d="M0 0h200v72H0z"/><path d="M-10 14q55-16 110 0t110 0" stroke="#F3DE9A" stroke-width="15" fill="none"/><path d="M-10 38q55 16 110 0t110 0" stroke="#D9604C" stroke-width="13" fill="none"/><path d="M-10 60q55-10 110 0t110 0" stroke="#fff" stroke-width="7" fill="none"/></pattern>
+        </defs>
+        <use id="gh" href="#man" fill="#2A3547"/>
+        <g mask="url(#m)"><g class="rise"><rect id="fl" width="200" height="290" fill="url(#p0)"/><path fill="#fff" d="M0 0h200v3H0z"/></g></g>
+      </svg>
+      <p id="cap"></p>
+    </div>
+    <div>
+      <div class="sty" id="sty" role="group" aria-label="영상 스타일"></div>
+      <div class="res">
+        <h3 id="nm" aria-live="polite"></h3><p id="ds"></p><p class="fit" id="ft"></p>
+        <div class="seg" id="seg" role="group" aria-label="무엇을 넣을까요"><button type="button" data-k="0">사람 · 캐릭터</button><button type="button" data-k="1">제품 · 로고</button></div>
+        <div class="ob" id="ob"><label for="o">어떤 제품이나 로고인가요?</label><input id="o" maxlength="40" autocomplete="off" placeholder="예: 유리 향수병, 전구 모양 로고"></div>
+        <div class="pr"><button class="btn p" id="cp" type="button">프롬프트 복사하기</button><pre id="tx" tabindex="0" aria-label="영상 프롬프트"></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="today" hidden>
+  <h2>오늘의 프롬프트</h2>
+  <p>새로 찾은 스타일을 하나씩 더합니다. ‘새로 찾은 스타일’은 아직 직접 만들어 보기 전이라 결과가 다를 수 있습니다.</p>
+  <div class="td" id="tl"></div>
+  <button class="btn" id="more" type="button" hidden></button>
+</section>
+
+<section>
+  <h2>이 순서로 만들어 보세요</h2>
+  <ol class="go">
+    <li><div><b>사진 한 장을 고릅니다</b>배경이 단순하고 전체 모습이 잘리지 않은 사진이 좋습니다. 사람이라면 발끝까지 나온 사진을 쓰세요.</div></li>
+    <li><div><b>영상 AI에 사진과 문장을 함께 넣습니다</b>참고 이미지를 넣을 수 있는 영상 AI를 쓰세요. 화면은 세로 9:16으로 맞춥니다. 만들 수 있는 길이와 비용은 서비스마다 다릅니다.</div></li>
+    <li><div><b>짧게 먼저 확인합니다</b>같은 문장도 결과가 매번 달라집니다. 짧은 길이나 낮은 화질로 두세 번 뽑아 보고, 마음에 드는 쪽을 길게 만드세요.</div></li>
+    <li><div><b>글자는 편집할 때 넣습니다</b>가게 이름과 가격은 영상 AI가 틀리게 쓰는 일이 많습니다. 영상을 받은 뒤 편집 앱에서 얹으세요. 끝에 완성된 모습을 1초 남기면 썸네일로도 쓸 수 있습니다.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>내 가게에는 무엇이 어울릴까요?</h2>
+  <ul class="shop" id="shop"></ul>
+</section>
+
+<section>
+  <h2>결과가 이상할 때 덧붙이는 문장</h2>
+  <p>프롬프트 맨 끝에 붙이고 다시 만들어 보세요.</p>
+  <ul class="fix" id="fix"></ul>
+</section>
+
+<section>
+  <h2>우리 가게 캐릭터가 있다면</h2>
+  <p>영상마다 얼굴과 옷이 바뀌면 같은 캐릭터로 보이지 않습니다. 대괄호를 채워 두고, 모든 프롬프트 맨 앞에 똑같이 붙이세요. 한글로 채워도 됩니다.</p>
+  <div class="pr"><button class="btn p" id="lk" type="button">고정 문장 복사하기</button><pre id="lt">CHARACTER LOCK: Use the attached reference image as the exact and only appearance reference for the character.
+Preserve exactly:
+- Body: [몸 비율, 예: 머리가 크고 몸이 작은 2.5등신]
+- Color and texture: [색과 재질, 예: 갈색의 보송한 털]
+- Face: [얼굴 특징, 예: 큰 눈, 분홍 볼, 다문 미소]
+- Outfit and props: [옷과 소품, 예: 검은 뿔테 안경, 흰 후드티]
+- Final pose: [마무리 포즈, 예: 턱에 손을 얹고 생각하기]
+Never change the face, colors, outfit or proportions. No extra characters, no text, no watermark.</pre></div>
+  <p style="margin-top:16px">마무리 포즈까지 통일하면 여러 편을 올렸을 때 한 시리즈처럼 보입니다.</p>
+</section>
+
+<section>
+  <h2>올리기 전에 확인해 주세요</h2>
+  <ul class="dot">
+    <li><b>사진 속 사람에게 먼저 동의를 받으세요.</b> 손님이나 직원 사진도 마찬가지입니다. 아이 사진은 보호자의 동의가 필요합니다.</li>
+    <li><b>남의 캐릭터와 로고는 넣지 마세요.</b> 유명 만화 주인공이나 다른 회사 상표는 문제가 될 수 있습니다.</li>
+    <li><b>AI로 만든 영상이라고 밝혀 주세요.</b> 올리는 곳에 AI 표시 기능이 있으면 켜 두세요.</li>
+    <li><b>제품을 실제와 다르게 보여 주지 마세요.</b> 색과 크기, 구성이 달라졌다면 광고에 쓰지 않는 편이 안전합니다.</li>
+  </ul>
+</section>
+
+<div class="end"><h2>우리 가게 영상으로 다듬고 싶다면</h2><p>어떤 장면으로 시작할지, 제품을 어떻게 보여 줄지부터 믹스몽이 함께 정합니다. 첫 상담 1회는 무료입니다.</p><a class="btn y" href="/#contact">상담 신청하기</a><button class="btn share" type="button">이 페이지 보내 주기</button></div>
+</main>
+<footer class="w"><p>2026년 12월 30일 기준입니다. 요즘 유행하는 변신 영상 형식을 참고해 정리했습니다. 영상 AI의 종류와 버전에 따라 결과가 다르며, 조회수나 매출을 보장하지 않습니다. 화면의 그림은 이해를 돕는 예시이고 실제 결과 영상이 아닙니다.</p><a href="/">MIX MONG 믹스몽 홈페이지</a></footer>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var S=[{"n":"점토로 빚기","h":"점토 덩어리가 나로 변해요","d":"두 손이 회색 점토를 발부터 빚어 올립니다. 완성된 곳부터 사진의 색과 재질로 바뀌고, 마지막에 손을 흔듭니다.","f":"인물, 캐릭터, 로고","p":"Use the attached reference image as the exact appearance reference for the character: same face, hairstyle, outfit, colors and proportions.\n\nCreate a vertical 9:16 cinematic sequence on a clean sculptor's worktable in soft studio light. The character does not exist yet. Two hands press a lump of wet grey clay onto the table and begin building the character from the feet upward in one continuous connected flow: shoes and ankles first, then legs, hips, torso, arms, hands, neck, head and hair. Nothing appears all at once and no body part forms separately in empty space; every new section grows directly from the section below it.\n\nThe clay is the construction material itself. Thumbs press and drag rough volume into place, fingertips carve seams, folds and facial structure, a wooden sculpting tool refines eyes, lips and hair strands. Fingerprints and tool marks stay visible on unfinished areas. As each region is completed, its grey clay surface gradually gains the exact colors and materials of the reference — skin, fabric weave, hair shine — while the still-unfinished edge above remains wet grey clay.\n\nThe character must not stay still. As soon as the legs form, they shift weight; the torso twists as it is sculpted; finished arms gesture playfully at the sculptor's hands; the head turns and blinks the moment the eyes are carved. Hair springs into motion as the last strands are pulled into place.\n\nCamera: start in extreme macro on thumbs pressing clay into a shoe, then rise with the construction front in fast push-ins and sweeping arcs. Skim past wet clay becoming solid fabric, orbit the half-finished moving body, and pull back for the final reveal as the last grey patch on the hair turns to color. The character lands in a lively pose and waves at the camera.\n\nNo cuts, no teleporting parts, no duplicated limbs, no broken anatomy, no redesign of the reference, no text, no watermark. Finish at peak motion, not a static statue pose."},{"n":"브릭으로 조립하기","h":"사진이 장난감 브릭이 돼요","d":"브릭이 사방에서 날아와 발부터 조립됩니다. 장난감 크기로 살아나 실제 방을 돌아다니며 춤을 춥니다.","f":"인물, 제품, 로고","p":"Use the attached photo as the exact reference for the person: same face, hairstyle, outfit and colors.\n\nCreate a vertical 9:16 photorealistic video in a real, ordinary room. The photo holds for one beat, then colorful plastic toy bricks fly in from every side with soft clicking sounds and rebuild the person brick by brick from the feet upward: shoes, legs, torso, arms, hands, then head and hair. Each brick snaps into place with a visible stud connection; no morphing, no melting, no part appears disconnected. The finished figure is a brick-style toy version of the exact same person, wearing the same outfit in the same colors, with the same friendly face simplified into toy form.\n\nThe figure lands on the floor at toy scale, blinks, comes alive, waves at the camera, strikes a happy pose, then dances and walks around the real full-size room — climbing a book, sliding down a mug handle, hiding behind a plant pot and popping out.\n\nCamera: start locked on the photo, whip-pan to follow the flying bricks, then drop to floor level and track beside the toy figure like a tiny action movie, with macro close-ups of bricks clicking together and one wide reveal of the size contrast with the room.\n\nNo extra characters, no outfit change, no face change, no text, no watermark. End on the figure jumping toward the camera with both arms up."},{"n":"낙서가 살아나기","h":"종이 위 낙서가 뛰어다녀요","d":"낙서가 종이에서 뛰어내려 브릭, 크레용, 점토로 재질을 바꾸며 책상 위를 달립니다. 손으로 그린 그림을 넣으세요.","f":"아이 그림, 캐릭터, 마스코트","p":"Use the attached hand-drawn doodle as the exact character reference: same silhouette, face, outfit and colors in every material stage.\n\nCreate a vertical 9:16 video on a real wooden desk with a potted plant, a mug and scattered pencils. First, an invisible illustrator's hand redraws the doodle on the paper as clean vector line art and colors it in, stroke by stroke from the feet upward. The finished character leaps off the paper onto the desk and runs around energetically.\n\nWhile moving, the character transforms material three times without ever stopping: clean vector lines inflate into an ultra-realistic 3D brick-toy form with glossy plastic studs; then the plastic softens and roughens into a crayon-scribble texture with visible wax strokes; finally it settles into soft clay with fingerprints and squishy squash-and-stretch motion. Each transformation sweeps from the feet upward in one connected wave while the character keeps running, jumping on a pencil, hiding inside the plant pot and popping its face out, hanging from a leaf and bouncing off with the recoil.\n\nCamera: handheld macro tracking at desk level, fast push-ins at each material change, whip-pans following the jumps, one slow orbit during the clay stage.\n\nNo extra characters, no redesign, no text, no watermark. End with the clay character landing in front of the camera and waving."},{"n":"매직펜으로 만화 만들기","h":"펜이 닿으면 만화가 돼요","d":"거리를 걸으며 펜으로 가리킨 버스, 스쿠터, 간판, 고양이만 만화로 바뀝니다. 사진 없이 문장만으로도 만들 수 있습니다.","f":"거리, 가게, 메뉴 소개","p":"Vertical 9:16, 15 seconds, one continuous first-person handheld smartphone shot, no cuts. Live-action plus flat 2D anime sticker compositing. Photorealistic detail with the authentic look of a real smartphone rear-camera recording: natural walking shake, subtle arm movement, occasional autofocus hunting, realistic exposure shifts.\n\nThe vlogger's real hand holding a black marker stays visible throughout. Walk through a Korean city neighborhood with shops, a bus stop, parked scooters and pedestrians. Magic rule, always the same sequence: the marker points at a target, a ring of ink swirls around it, ink spreads across its surface, and the target transforms into a lively flat 2D cel-shaded anime version with bold cartoon outlines — preserving its exact size, position, speed, direction and perspective. Transform exactly four targets: a bus, a scooter, a shop sign character, and a cat. Each transformed character keeps moving naturally and casts a soft contact shadow matching the real light. Everything the marker does not touch stays fully photorealistic.\n\nCamera: raw unstabilized handheld, quick whip-pans to follow the marker and each target, slight rolling-shutter jelly on fast pans.\n\nNo scene transitions, no extra transformations, no text overlay, no watermark. End as the anime cat looks at the camera and winks while the real street continues behind it."},{"n":"꽃잎으로 피어나기","h":"꽃잎이 모여 얼굴이 돼요","d":"흩날리던 꽃잎이 바람에 모여 발부터 머리카락까지 차례로 완성됩니다. 원문은 여성 인물 기준입니다.","f":"인물, 뷰티, 향수, 웨딩","p":"Use the attached reference image as the exact final appearance of the woman: same face, hairstyle, outfit and colors.\n\nCreate an 8-10 second cinematic vertical 9:16 video. Begin in an empty, softly blurred garden space filled with warm glowing light and shallow depth of field. Thousands of delicate flower petals in the exact colors of the reference outfit float scattered in the air. A gentle magical wind starts; the petals swirl inward from all directions in seamless fluid motion, assembling mid-air from the feet upward: first a vague silhouette of shoes and skirt, then legs, torso and arms, then neck and facial structure, then refined eyes, lips and skin detail, and finally hair strands formed from elongated petals. Each layer locks into place with hyper-real precision; as a region completes, its petals settle into the real material — skin, fabric, hair — while the unfinished edge above is still loose petals.\n\nThe forming figure is alive during assembly: the skirt sways, arms open gracefully, the head rises and turns toward the camera as the face resolves, and she blinks once the moment the eyes complete.\n\nCamera: slow push-in that accelerates into a rising arc following the assembly front, macro fly-bys of petals locking into fabric weave and skin, ending in a gentle pull-back reveal with a few remaining petals drifting past the lens.\n\nNo abrupt transitions, no jitter, no duplicated limbs, no face change, no text, no watermark. Magical realism, ultra-detailed, smooth continuous motion."},{"n":"액체 금속으로 물들기","h":"은빛 방울이 온몸을 덮어요","d":"은색 방울이 손끝에서 온몸으로 번져 금속상이 됩니다. 껍질이 깨지면 은빛 옷을 입은 모습이 드러납니다.","f":"인물, 주얼리, 시계, 전자제품","p":"Use the attached reference image as the exact person: same face, hairstyle and outfit throughout.\n\nCreate a 15-second vertical 9:16 single continuous cinematic shot in a minimal studio with soft directional light. Four movements, nothing stops moving.\n\n1) THE DROPLET (0-3s): A single droplet of liquid chrome glides across the floor toward the seated person, highly reflective, leaving no trail. Camera tracks low beside it.\n2) THE SPREAD (3-8s): The droplet touches the person's fingertip and crawls up the hand like living mercury. Extreme close-up: reflective silver spreads across skin from the fingertips inward, coiling around the wrist and forearm, leaving faint trailing threads that dissolve. The person watches, breathing slowing, half afraid and half fascinated. The metal climbs the shoulder, neck and jaw in one connected organic wave — it must read as crawling liquid, never as clothing.\n3) THE STATUE (8-12s): Full coverage completes: hair unfurls into liquid metal strands moving like warm honey, the whole figure gleams as a living chrome statue, eyes still human and calm. Camera orbits slowly.\n4) THE REVEAL (12-15s): Fine glowing cracks bloom across the silver shell; it shatters outward into slow-motion droplets that hang in the air, revealing the person transformed — same face, now in an elegant metallic-silver version of the outfit, standing in a confident final pose as droplets rain down around them.\n\nNo cuts, no extra characters, no face change, no text, no watermark. Photorealistic liquid physics, realistic reflections and viscosity."},{"n":"갑옷으로 변신하기","h":"빛의 고리가 갑옷을 입혀요","d":"주먹을 들면 발끝에서 금빛 고리가 올라오며 옷이 기사 갑옷으로 바뀝니다. 얼굴은 그대로 남습니다.","f":"인물, 패션, 코스프레","p":"Use the attached photo as the person. Keep the face identical throughout — same identity, same hairstyle base, same proportions.\n\nVertical 9:16, one continuous shot. The person stands up from a chair in an ordinary room and raises one fist to chest height. A ring of golden light ignites at the feet and sweeps upward in one connected wave: shoes transform into armored boots, trousers into ornate silver leg armor with glowing blue engravings, the top into a sculpted breastplate and pauldrons piece by piece, a cape unfurls from the shoulders, and hair lifts in the energy wind. Each armor piece forms from light particles that solidify into engraved metal with realistic reflections; nothing appears disconnected and the transformation never reverses.\n\nCamera: one continuous push-in from medium shot to close-up as the light ring rises, slight low angle at the end. Finish on a heroic stance, armor glinting, cape settling. Anime-inspired lighting flares and one epic orchestral hit synced to the moment the ring passes the chest.\n\nNo face change, no extra characters, no text, no watermark."},{"n":"페인트로 칠하기","h":"물감이 쌓여 내가 완성돼요","d":"빈 공간에서 물감이 발부터 층층이 쌓입니다. 마른 곳은 원래 피부와 옷이 되고, 얼굴이 마지막에 나타납니다.","f":"인물, 캐릭터, 로고","p":"Use the attached reference image as the exact appearance reference for the character: same face, hairstyle, outfit, colors and proportions.\n\nCreate a fast vertical 9:16 cinematic sequence in empty three-dimensional space with a soft plain background. No canvas, no floor, no existing silhouette. The character is built through layered paint, starting at the feet and moving upward in one continuous connected flow: shoes, legs, torso, arms, hands, neck, head, then hair. Every new section grows directly from the section below it.\n\nPaint is the construction material itself. Thick strokes build the main volume, broad brush passes define the outfit, and fine trails draw seams, eyes and hair. All paint colors come from the reference. Once an area is finished, the paint effect disappears there and only the real material remains; wet paint is visible only at the rising edge.\n\nThe character is alive during construction: feet tap, finished arms gesture, and the eyes blink the moment they are complete. The face is the last major part to finish.\n\nCamera: rise with the paint in one fast push-in, then pull back for the final reveal as the last stroke runs through the hair.\n\nNo cuts, no disconnected parts, no duplicated limbs, no redesign of the reference, no text, no watermark."}];
+var O={"0":{"h":"점토 덩어리가 제품이 돼요","d":"두 손이 회색 점토를 바닥부터 빚어 제품이나 로고를 완성합니다. 완성된 곳부터 원래 색과 재질로 바뀝니다.","p":"Use the attached image as the exact reference for {o}: same shape, proportions, colors and surface details.\n\nVertical 9:16, one continuous shot on a clean sculptor's worktable in soft studio light. The table starts empty. Two hands press down a lump of wet grey clay and build {o} from the base upward in one connected flow. Thumbs shape the volume; fingertips and a wooden tool carve edges and fine details. Fingerprints stay visible on unfinished areas. As each section is completed, the grey clay gains the exact colors and materials of the reference, while the edge above it is still wet clay.\n\nCamera: start in extreme macro on the base, rise with the work, then pull back for the final reveal.\n\nHold the finished {o} still for the last second. No cuts, no floating parts, no redesign of the reference, no added text, no watermark."},"1":{"h":"브릭이 모여 제품이 돼요","d":"브릭이 날아와 바닥부터 딸깍딸깍 조립돼 제품이나 로고가 됩니다. 로고 소개 영상으로도 좋습니다.","p":"Use the attached image as the exact reference for {o}: same shape, proportions, colors and surface details.\n\nVertical 9:16 photorealistic video on a real wooden table in daylight. Colorful plastic toy bricks fly in from every side with soft clicking sounds and build a brick version of {o} from the base upward, brick by brick. Each brick snaps into place with a visible stud connection; no morphing, no melting. The colors and overall silhouette match the reference exactly.\n\nCamera: locked macro shot at table level, then one slow arc around the finished build.\n\nHold the finished {o} still for the last second. No cuts, no floating parts, no redesign of the reference, no added text, no watermark."},"4":{"h":"꽃잎이 모여 제품이 돼요","d":"제품 색을 닮은 꽃잎이 바람에 모여 바닥부터 제품을 완성합니다. 상세페이지 첫 화면에 쓰기 좋습니다.","p":"Use the attached image as the exact reference for {o}: same shape, proportions, colors and surface details.\n\n8-10 second cinematic vertical 9:16 video in a softly blurred garden with warm light and shallow depth of field. Thousands of delicate petals in the colors of the reference float in the air. A gentle wind draws them inward and they assemble {o} from the base upward in one smooth connected motion. As each section completes, its petals settle into the real material of the product, while the edge above is still loose petals.\n\nCamera: slow push-in rising with the assembly, then a gentle pull-back as a few petals drift past the lens.\n\nHold the finished {o} still for the last second. No cuts, no floating parts, no redesign of the reference, no added text, no watermark."},"5":{"h":"은빛 껍질 속에서 제품이 나와요","d":"은색 방울이 바닥부터 제품을 타고 오릅니다. 금속 껍질이 깨지면 원래 제품이 드러납니다.","p":"Use the attached image as the exact reference for {o}: same shape, proportions, colors and surface details.\n\n12-second vertical 9:16 single continuous shot in a minimal dark studio with soft directional light. A droplet of liquid chrome glides across the floor to {o}, touches the base and climbs upward in one connected wave of reflective silver until it is fully covered. Fine glowing cracks spread across the silver shell, it breaks into slow-motion droplets, and the original product is revealed with its exact colors and materials.\n\nCamera: low tracking shot following the droplet, then one slow orbit during the reveal. Realistic liquid physics and reflections.\n\nHold the finished {o} still for the last second. No cuts, no floating parts, no redesign of the reference, no added text, no watermark."},"7":{"h":"물감이 쌓여 제품이 돼요","d":"빈 공간에서 물감이 바닥부터 쌓여 제품이나 로고를 완성합니다. 브랜드 색이 또렷한 로고에 잘 어울립니다.","p":"Use the attached image as the exact reference for {o}: same shape, proportions, colors and surface details.\n\nVertical 9:16, one continuous shot in empty three-dimensional space with a soft plain background. {o} does not exist yet. Fresh paint surges and wraps in layers to build it from the base upward in one connected flow. All paint colors come from the reference. Once an area is finished, the paint effect disappears there and only the real material remains; wet paint is visible only at the rising edge.\n\nCamera: rise with the paint in one smooth push-in, then pull back for the final reveal.\n\nHold the finished {o} still for the last second. No cuts, no floating parts, no redesign of the reference, no added text, no watermark."}};
+var SHOP=[['카페, 음식점',[3,1]],['화장품, 향수, 꽃집',[4]],['주얼리, 시계, 전자제품',[5]],['학원, 키즈, 문구',[2,1]],['로고 소개 영상',[7,0,1]],['패션, 행사, 코스프레',[6]]];
+var FIX=[['얼굴이 달라져요','참고 사진과 같은 얼굴을 끝까지 지키게 합니다.','Keep the face exactly identical to the reference image in every frame. Do not change age, features or expression style.'],['팔이나 손가락이 늘어나요','몸의 수와 연결을 분명히 적습니다.','The subject has exactly two arms, two legs and five fingers on each hand at all times. No extra, missing or merged limbs.'],['화면이 너무 어지러워요','카메라 움직임을 하나로 줄입니다.','Use only one slow, smooth camera push-in. No whip-pans, no orbit, no shake.'],['한꺼번에 뿅 나타나요','아래에서 위로 이어지게 합니다.','Build strictly from the bottom to the top in one connected motion. Nothing appears all at once and nothing floats separately.']];
+var cur=0,kind=0,T;
+function toast(m){var t=$('#toast');t.textContent=m;t.className='on';clearTimeout(T);T=setTimeout(function(){t.className=''},2200)}
+function copy(s,m){
+  function old(){var a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?m:'복사가 안 되면 글을 길게 눌러 복사해 주세요')}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){toast(m)},old);else old();
+}
+function btn(t,c,f){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=c;b.onclick=f;return b}
+function draw(){
+  var s=S[cur],k=O[cur]?kind:0,t=$('#tx');
+  all('#sty button').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur)});
+  all('#seg button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k)});
+  $('#seg').hidden=!O[cur];$('#ob').hidden=!k;
+  $('#nm').textContent=k?O[cur].h:s.h;$('#ds').textContent=k?O[cur].d:s.d;$('#ft').textContent='어울리는 소재: '+s.f;$('#cap').textContent=s.n;
+  $('#fl').setAttribute('fill','url(#p'+cur+')');['#mu','#gh'].forEach(function(q){$(q).setAttribute('href',k?'#obj':'#man')});
+  t.textContent='';t.scrollTop=0;
+  if(!k)t.textContent=s.p;else{var v=$('#o').value.trim();O[cur].p.split('{o}').forEach(function(x,i){if(i){if(v){t.appendChild(document.createTextNode('the subject ('));var m=document.createElement('mark');m.textContent=v;t.appendChild(m);t.appendChild(document.createTextNode(')'))}else t.appendChild(document.createTextNode('the subject'))}t.appendChild(document.createTextNode(x))})}
+}
+function go(i){cur=i;draw()}
+S.forEach(function(s,i){$('#sty').appendChild(btn(s.n,'',function(){go(i)}))});
+all('#seg button').forEach(function(b){b.onclick=function(){kind=+b.dataset.k;draw()}});
+$('#o').oninput=draw;
+$('#cp').onclick=function(){copy($('#tx').textContent,'복사했어요. 사진과 함께 넣으세요')};
+SHOP.forEach(function(r){var li=document.createElement('li'),p=document.createElement('span');p.textContent=r[0];li.appendChild(p);r[1].forEach(function(i){li.appendChild(btn(S[i].n+' 보기','btn',function(){go(i);$('#pick').scrollIntoView();$('#sty').children[i].focus({preventScroll:true})}))});$('#shop').appendChild(li)});
+FIX.forEach(function(f){var li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=f[0];p.textContent=f[1];li.appendChild(b);li.appendChild(p);li.appendChild(btn('문장 복사하기','btn',function(){copy(f[2],'복사했어요. 맨 끝에 붙이세요')}));$('#fix').appendChild(li)});
+all('.share').forEach(function(b){b.onclick=function(){var u='https://mix-mong.vercel.app/video';if(navigator.share)navigator.share({title:'AI 영상 프롬프트 고르기 · MIX MONG',url:u}).catch(function(e){if(e.name!=='AbortError')copy(u,'링크를 복사했어요')});else copy(u,'링크를 복사했어요')}});
+$('#lk').onclick=function(){copy($('#lt').textContent,'복사했어요. 프롬프트 맨 앞에 붙이세요')};
+draw();
+function el(g,c,x){var e=document.createElement(g);if(c)e.className=c;if(x)e.textContent=x;return e}
+function card(d){
+  var a=el('article'),p=d.date.split('-'),m=el('p','m',+p[1]+'월 '+ +p[2]+'일'),b=el('div','bs'),v=el('details');
+  m.appendChild(el('b',d.checked?'ok':'',d.checked?'확인 완료':'새로 찾은 스타일'));a.appendChild(m);a.appendChild(el('h3','',d.name));a.appendChild(el('p','',d.desc));
+  if(d.fit)a.appendChild(el('p','f','어울리는 소재: '+d.fit));
+  v.appendChild(el('summary','','프롬프트 전문 보기'));
+  [['person','사람 · 캐릭터용 복사'],['object','제품 · 로고용 복사']].forEach(function(k,i){if(typeof d[k[0]]!=='string'||!d[k[0]])return;b.appendChild(btn(k[1],b.children.length?'btn':'btn p',function(){copy(d[k[0]],'복사했어요. 사진과 함께 넣으세요')}));v.appendChild(el('pre','',d[k[0]]))});
+  a.appendChild(b);a.appendChild(v);return a;
+}
+function today(j){
+  var L=(j&&Array.isArray(j.items)?j.items:[]).filter(function(d){return d&&/^\d{4}-\d\d-\d\d$/.test(d.date)&&d.name&&d.desc&&(d.person||d.object)}).sort(function(a,b){return a.date<b.date?1:-1});
+  if(!L.length)return;
+  $('#tl').appendChild(card(L[0]));$('#today').hidden=false;
+  if(L.length>1){var m=$('#more');m.hidden=false;m.textContent='지난 프롬프트 '+(L.length-1)+'개 보기';m.onclick=function(){L.slice(1).forEach(function(d){$('#tl').appendChild(card(d))});m.hidden=true}}
+}
+function load(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+load('https://raw.githubusercontent.com/yctelee-dreamix/mixmong/homepage-tools/tools/video/today.json').catch(function(){return load('/video/today.json')}).then(today).catch(function(){});
+})();
+</script>
+</body>
+</html>
