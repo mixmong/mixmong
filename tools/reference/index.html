@@ -79,6 +79,9 @@ h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
 .cards{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .nc{container-type:inline-size;aspect-ratio:9/5;box-shadow:0 10px 24px rgba(20,27,39,.18);display:flex;flex-direction:column;justify-content:center;padding:0 9%;overflow:hidden;white-space:nowrap}
 .nc small{font-size:5.4cqw;line-height:1.6}
+.ac{background:#fff;color:var(--ink);border-radius:20px;padding:20px}.ac .op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.ac button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:16px;text-align:left;line-height:1.3}
+.ac button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.ac i{flex:none;width:24px;height:24px;border-radius:50%}.ac .x{border:2px dashed #7B8490}.ac p{margin-top:14px;min-height:3.3em}
 .tip li{padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}.tip b{display:block}
 .smp{font-size:14.5px}
 @media(min-width:860px){.show{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px}}
@@ -88,6 +91,7 @@ h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
   <div class="show">
     <div class="po" id="po" role="img"></div>
     <div class="side">
+      <div class="ac"><h3 id="ah"></h3><div class="op" id="ao" role="group" aria-labelledby="ah"></div><p id="an" aria-live="polite"></p></div>
       <div class="cards" id="nc"></div>
       <ul class="tip" id="tip"></ul>
       <p class="smp">포스터 문구와 명함 내용은 보기용으로 지어낸 예시입니다.</p>
@@ -100,6 +104,8 @@ h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
 .co{display:flex;height:clamp(150px,20vw,210px);margin-top:20px;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .co button{border:0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35;border-radius:0}
 .co button:focus-visible{outline-offset:-5px;outline-color:currentColor}.co b{font-size:17px}
+.us{display:grid;margin-top:14px}.us li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.us i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(34,40,49,.18);margin-top:2px}.us em{font-style:normal;display:block}.us .n{color:#A23A26;font-weight:600}
+@media(min-width:760px){.us{grid-template-columns:1fr 1fr;column-gap:52px}}
 .two{display:grid;gap:36px}.fo{margin-top:16px;border-top:1px solid var(--line)}.fo li{padding:18px 0;border-bottom:1px solid var(--line)}
 .fo b{display:block;font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.3}.fo p{color:var(--mut);font-size:16px;margin-top:4px}.fo a,.ext a{color:var(--blue);font-weight:700}
 .no{margin-top:16px;border-top:1px solid var(--line)}.no li{padding:16px 0 16px 38px;border-bottom:1px solid var(--line);position:relative}
@@ -107,18 +113,18 @@ h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
 @media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:52px}}
 @media(max-width:560px){.co{flex-direction:column;height:auto}.co button{width:100%!important;min-height:64px;flex-direction:row;align-items:center;justify-content:space-between}.co button:first-child{min-height:110px}}
 .pr{margin-top:20px;background:var(--mist);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
-.pr pre{margin:0;white-space:pre-wrap;word-break:normal;font:15px/1.65 "Pretendard Variable",Pretendard,sans-serif}.pr .btn{justify-self:start}
+.pr pre{margin:0;white-space:pre-wrap;word-break:normal;font:15px/1.65 "Pretendard Variable",Pretendard,sans-serif}.pr .btn{justify-self:start}.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.pv button{min-height:48px;padding:6px 14px;border-radius:12px;border:1.5px solid #A9BFCE;background:transparent;font-weight:700;font-size:16px}.pv button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.pr li{padding:3px 0 3px 18px;position:relative;font-size:16px}.pr li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .wk{display:grid;gap:20px;margin-top:20px}.wk img{width:100%;height:auto;border-radius:18px}.wk figcaption{margin-top:8px;font-weight:700}
 .ext{margin-top:24px}.ext li{padding:14px 0;border-top:1px solid var(--line)}.ext h3{margin-bottom:10px}
 @media(min-width:760px){.wk{grid-template-columns:1fr 1fr}}
 </style>
-<section class="sec"><div class="w"><h2>색은 이 비율로 씁니다</h2><p>넓은 칸일수록 많이 쓰는 색입니다. 누르면 색 번호가 복사됩니다.</p><div class="co" id="co"></div></div></section>
+<section class="sec"><div class="w"><h2>색은 이 비율로 씁니다</h2><p>넓은 칸일수록 많이 쓰는 색입니다. 누르면 색 번호가 복사됩니다.</p><div class="co" id="co"></div><ul class="us" id="us"></ul></div></section>
 <section class="sec"><div class="w two">
   <div><h2>무료로 쓸 수 있는 글꼴</h2><ul class="fo" id="fo"></ul></div>
   <div><h2>이건 피하세요</h2><ul class="no" id="no"></ul></div>
 </div></section>
-<section class="sec"><div class="w"><h2>AI로 포스터 배경 만들기</h2><p>이미지 AI에 붙여 넣으세요. 가게 이름과 가격은 AI가 틀리게 쓰는 일이 많으니, 배경만 만들고 글자는 편집 앱에서 얹으세요.</p>
-  <div class="pr"><pre id="tx" tabindex="0" aria-label="배경 프롬프트"></pre><button class="btn p" id="cp" type="button">프롬프트 복사하기</button></div></div></section>
+<section class="sec"><div class="w"><h2>AI로 포스터 배경 만들기</h2><p>두 버전을 차례로 만들어 나란히 놓고 비교해 보세요. 색 하나가 어떤 일을 하는지 바로 보입니다.</p>
+  <div class="pr"><div class="pv" id="pv" role="group" aria-label="프롬프트 버전"></div><pre id="tx" tabindex="0" aria-label="배경 프롬프트"></pre><button class="btn p" id="cp" type="button">프롬프트 복사하기</button><ul><li>AI는 색 번호를 정확히 맞추지 못할 때가 많습니다. 분위기를 보는 데 쓰고, 마지막 색은 편집 앱에서 맞추세요.</li><li>가게 이름과 가격은 AI가 틀리게 쓰기 쉽습니다. 배경만 만들고 글자는 편집 앱에서 얹으세요.</li></ul></div></div></section>
 <section class="sec"><div class="w"><h2>믹스몽이 만든 비슷한 느낌</h2><p>실제로 작업한 로고와 브랜드 디자인입니다.</p><div class="wk" id="wk"></div><div class="ext"><h3>밖에서 더 보기</h3><ul id="ext"></ul></div></div></section>
 
 <style>
@@ -183,17 +189,17 @@ const M={
   fo:[['Gothic A1','제목은 아주 굵게, 본문은 보통으로','Gothic+A1'],['Pretendard','숫자와 안내문이 많은 곳에','']],
   no:['그라데이션과 반짝임 넣기. 한 가지 파랑으로 평평하게 칠해야 맑아 보입니다.','파란 바탕에 검정 글자 쓰기. 흰 글자나 흰 바탕으로 바꾸세요.','아이콘을 여러 모양으로 섞기. 선 굵기를 하나로 맞추세요.'],
   tip:[['간판','흰 바탕에 파란 글자, 멀리서도 읽히게'],['포스터','위는 그림, 아래는 글로 칸 나누기'],['명함','전화번호를 이름만큼 크게']],
-  p:'clean white surface with a pale sky-blue backdrop, crisp even daylight, one small orange accent, fresh and precise, high-key',
+  p:'clean white surface with a pale sky-blue backdrop, crisp even daylight, fresh and precise, high-key',
   wk:[['bloomimg','Blooming Your Life'],['kairos','카이로스 영어']],
   ext:[['Paula’s Choice','https://www.bartlettbrands.com/projects/paulas-choice/','화장품. 패키지와 글의 분위기를 함께 정리했습니다.'],['Enjoy Education','https://www.creativeboom.com/work/enjoy-education/','과외. 실 한 가닥을 여러 화면에 이어 썼습니다. 색보다 구성을 참고하세요.']]},
  cheer:{n:'다정하고 발랄한',f:"'Jua'",w:400,ls:0,
   t:'#4A2413',band:'#FFD9BE',
   d:'둥근 글자와 따뜻한 주황이 먼저 말을 거는 느낌을 줍니다. 아이나 가족, 반려동물과 함께 오는 손님에게 편합니다.',
-  c:[['바탕','크림','#FFF5E6',46],['보조','복숭아','#FFC9A3',22],['포인트','주황','#F2601C',22],['글자','밤색','#4A2413',10]],
+  c:[['바탕','크림','#FFF5E6',46],['보조','복숭아','#FFC9A3',22],['주인공','주황','#F2601C',22],['글자','밤색','#4A2413',10]],
   fo:[['Jua','제목과 가게 이름에만','Jua'],['Gothic A1','안내문은 반듯한 글자로 받쳐 주기','Gothic+A1']],
   no:['둥근 글꼴을 본문까지 쓰기. 긴 글은 읽기 어려워집니다.','무지개처럼 색 늘리기. 주황 하나가 주인공이어야 합니다.','캐릭터를 곳마다 다르게 그리기. 같은 그림을 반복해야 기억합니다.'],
   tip:[['간판','둥근 돌출 간판 하나 더 달기'],['포스터','글자를 크게, 그림은 원 안에'],['명함','뒷면을 통째로 주황으로']],
-  p:'solid cheerful orange and cream paper backdrop, soft rounded shapes, bright friendly daylight, playful and warm, simple flat composition',
+  p:'solid cheerful paper backdrop, soft rounded shapes, bright friendly daylight, playful and warm, simple flat composition',
   wk:[['petiny','petiny'],['onlybebe','onlybebe']],
   ext:[['Drunk Elephant','https://jamesgulliverhancock.com/projects/drunk-elephant-packaging/','화장품. 포장 전체를 그림으로 감쌌습니다.'],['Specialty Box','https://fireart.studio/cases/specialty-box-rebranding/','포장 제조. 상자 모양 마스코트로 딱딱한 업종을 친근하게 만들었습니다.']]},
  hand:{n:'손맛 나는 전통',f:"'Song Myung'",w:400,ls:.04,
@@ -203,13 +209,13 @@ const M={
   fo:[['Song Myung','제목과 가게 이름, 세로쓰기에도 좋음','Song+Myung'],['Gowun Batang','재료와 만드는 이야기를 적을 때','Gowun+Batang']],
   no:['한지 무늬와 붓글씨, 전통 문양을 한꺼번에 쓰기. 하나만 골라야 세련됩니다.','순검정 쓰기. 밤색으로 바꾸면 훨씬 따뜻합니다.','인주 빨강을 넓게 칠하기. 도장 크기로만 쓰세요.'],
   tip:[['간판','나무 판에 새긴 글자 한 줄'],['포스터','제목을 세로로 세우기'],['명함','도장 하나로 마무리']],
-  p:'aged walnut wood and cream hanji paper, earthy brown palette with a tiny vermilion accent, low warm side light, quiet Korean craft mood',
+  p:'aged walnut wood and cream hanji paper, earthy brown palette, low warm side light, quiet Korean craft mood',
   wk:[['jungkwa','한국정과'],['damon','담온']],
   ext:[['Officine Universelle Buly 1803','https://www.wallpaper.com/beauty-grooming/ramdane-touhami-design-success-of-buly-1803','화장품. 옛 이름을 되살려 새 브랜드로 만든 이야기입니다.']]},
  fresh:{n:'싱그러운 자연',f:"'Gowun Batang'",w:700,ls:-.02,
   t:'#173F28',band:'#D5E4BE',
   d:'깊은 초록과 부드러운 바탕체가 신선하고 정직한 느낌을 줍니다. 오늘 들어온 것, 좋은 재료를 앞세우는 가게에 맞습니다.',
-  c:[['바탕','쌀색','#F6F2E3',48],['포인트','깊은 초록','#1F5C38',28],['보조','새순','#A9C77B',18],['강조','귤색','#E58A3A',6]],
+  c:[['바탕','쌀색','#F6F2E3',48],['주인공','깊은 초록','#1F5C38',28],['보조','새순','#A9C77B',18],['포인트','귤색','#E58A3A',6]],
   fo:[['Gowun Batang','제목은 굵게, 짧게','Gowun+Batang'],['Pretendard','가격표와 원산지 표기에','']],
   no:['잎사귀 그림을 테두리처럼 두르기. 큰 잎 하나가 더 싱싱해 보입니다.','형광 초록 쓰기. 한 톤 어두운 초록이 더 신선해 보입니다.','‘친환경’을 크게 쓰기. 산지와 날짜를 적는 편이 믿음이 갑니다.'],
   tip:[['간판','초록 바탕에 쌀색 글자'],['포스터','둥근 창 안에 오늘의 재료 하나'],['명함','재생지 느낌의 거친 종이']],
@@ -223,7 +229,7 @@ const M={
   fo:[['Noto Serif KR','가장 가는 굵기로, 글자 사이를 넓게','Noto+Serif+KR'],['Cormorant Garamond','영문 이름과 숫자에','Cormorant+Garamond']],
   no:['금색을 넓게 칠하기. 가는 선과 작은 글자에만 쓰세요.','어두운 바탕에 작은 회색 글자 쓰기. 어르신은 읽기 어렵습니다.','할인 문구를 크게 넣기. 가격은 안쪽에서 조용히 알리세요.'],
   tip:[['간판','글자는 작게, 조명은 가까이'],['포스터','가운데 하나만 비추기'],['명함','두꺼운 종이에 놋쇠색 한 줄']],
-  p:'deep green-black stone surface, single narrow spotlight from above, thin brass reflections, luxurious and silent, strong negative space',
+  p:'deep green-black stone surface, single narrow spotlight from above, luxurious and silent, strong negative space',
   wk:[['revemusic','REVE MUSIC'],['nru','꽃, 느루']],
   ext:[['Cote','https://www.pentagram.com/work/cote','한식 스테이크. 영문 O 안에 한글 ‘코테’를 넣고 창에는 금색 손글씨를 썼습니다.'],['Dạ-Hợp','https://www.creativebloq.com/design/branding/this-restaurant-branding-is-the-perfect-fusion-of-class-and-contemporary-design','식당과 바. 밤에 피는 꽃을 붓글씨 로고에 담았습니다.']]},
  doodle:{n:'삐뚤빼뚤 손그림',f:"'Gaegu'",w:700,ls:0,
@@ -233,18 +239,46 @@ const M={
   fo:[['Gaegu','제목과 짧은 메모에, 굵은 것으로','Gaegu'],['Gothic A1','가격과 안내문은 반듯하게','Gothic+A1']],
   no:['전부 손글씨로 쓰기. 가격과 영업시간은 반듯한 글자로 적어야 읽힙니다.','그림마다 선 굵기를 다르게 그리기. 펜 하나로 그린 것처럼 맞추세요.','AI로 뽑은 그림을 그대로 쓰기. 서툴러도 직접 그린 선이 더 오래 남습니다.'],
   tip:[['간판','글자마다 조금씩 기울이기'],['포스터','사진이나 그림 위에 화살표와 메모 얹기'],['명함','뒷면에 직접 그린 그림 하나']],
-  p:'rough crayon and pencil drawing on white drawing paper, wobbly hand-drawn outlines, butter yellow with a touch of crayon pink, childlike but tidy, visible paper grain',
+  p:'rough crayon and pencil drawing on white drawing paper, wobbly hand-drawn outlines, butter yellow, childlike but tidy, visible paper grain',
   wk:[['petiny','petiny','손글씨로 적은 문구'],['nru','꽃, 느루','가는 선으로 그린 꽃 문양']],
   ext:[['2027년 그래픽 디자인 트렌드','https://creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027','Creative Bloq 기사. 일부러 투박하게 만드는 흐름을 다룹니다.']]},
+};
+/* ── 포인트 색: lab 이름, off 뺐을 때 색과 설명, op [이름, 색, 영어, 느낌, 작은 글자용 진한 색], u 색마다 쓸 곳(c와 같은 순서), no 피할 곳 ── */
+const A={
+ calm:{lab:'포인트 색',off:['#6B655C','조용하지만 눈이 머물 곳이 없습니다. 어디를 봐야 할지 손님이 찾아야 합니다.'],
+  op:[['마른 흙','#A07E5B','dry-earth brown','온기가 조금 돕니다. 가장 무난한 선택입니다.'],['쑥색','#7C8A5C','sage green','풀 냄새가 나는 듯 편안해집니다.'],['벽돌색','#A8573F','brick red','따뜻함이 또렷해져 먼저 눈에 들어옵니다.']],
+  u:['벽, 명함 앞면, 포스터의 빈 곳','포스터 아래쪽, 쇼핑백, 봉투','가게 이름과 안내문','물건 그림의 작은 부분, 명함 뒷면의 가는 선'],no:'가게 이름과 넓은 면. 이름은 먹색으로 두세요.'},
+ clear:{lab:'포인트 색',off:['#7FB0DC','깨끗하지만 조금 차갑습니다. 안내문처럼 지나치기 쉽습니다.'],
+  op:[['오렌지','#F08A24','orange','파랑과 반대되는 색이라 작아도 바로 보입니다.'],['산호색','#EE6A5B','coral','사람의 온기가 느껴져 덜 딱딱해집니다.'],['레몬색','#F2C230','lemon yellow','밝고 경쾌해져 아이들에게도 편합니다.']],
+  u:['포스터 글 자리, 간판 바탕, 명함 뒷면','포스터 그림 뒤, 안내판 바탕','가게 이름, 제목, 전화번호','그림의 한 부분, 예약 버튼, ‘오늘의 안내’ 표시'],no:'작은 글자. 흰 바탕에서는 흐려서 읽기 어렵습니다.'},
+ cheer:{lab:'받쳐 주는 색',off:['#C94A10','주황끼리만 모여 들뜹니다. 그림과 가게 이름이 바탕에 묻힙니다.'],
+  op:[['밤색','#4A2413','chestnut brown','주황을 따뜻하게 눌러 줍니다. 먹을거리와 잘 맞습니다.'],['남색','#243B63','navy blue','주황이 더 환해 보이고 단정해집니다.'],['진초록','#1F4D3A','deep green','장난감처럼 경쾌하고 싱싱해집니다.']],
+  u:['포스터 그림 뒤, 명함 뒷면, 가게 벽','쇼핑백 안쪽, 차양, 스티커','간판 글자, 포스터 바탕, 명함 앞면','그림의 몸통, 이름표, 안내문'],no:'넓은 바탕. 많이 쓰면 발랄함이 무거워집니다.'},
+ hand:{lab:'포인트 색',off:['#8A6242','차분하지만 마침표가 없는 문장 같습니다. 오래된 사진처럼 가라앉습니다.'],
+  op:[['인주색','#A83A26','vermilion','도장 하나로 정성이 마무리된 느낌을 줍니다.'],['쪽빛','#2F4E73','indigo blue','천을 물들인 듯 서늘하고 점잖아집니다.'],['치자색','#C98A1E','gardenia yellow','곡식과 조청이 떠올라 넉넉해 보입니다.']],
+  u:['포스터 바탕, 포장지, 명함 뒷면','그림의 밝은 면, 끈, 띠지','간판 나무판, 가게 이름, 제목','도장, 포장 봉인, 그림의 작은 부분'],no:'제목과 간판 바탕. 도장보다 커지면 값싸 보입니다.'},
+ fresh:{lab:'포인트 색',off:['#DCE8BF','편안하지만 잎만 있고 열매가 없습니다. 무엇을 파는지 늦게 보입니다.'],
+  op:[['귤색','#E58A3A','tangerine orange','잎 사이로 열매가 보이듯 생기가 돕니다.'],['딸기색','#D5473F','strawberry red','제철 과일처럼 싱싱하고 또렷합니다.'],['레몬색','#E9C53C','lemon yellow','햇볕이 든 것처럼 산뜻해집니다.']],
+  u:['포스터 바탕, 가격표, 명함 뒷면','간판과 가게 벽, 제목, 명함 앞면','그림의 잎과 몸통, 스티커','그림의 열매와 꽃, ‘오늘 들어온’ 표시'],no:'간판 글자. 초록 위에서는 쌀색이 훨씬 잘 읽힙니다.'},
+ deep:{lab:'포인트 색',off:['#7C8A80','점잖지만 불이 꺼진 가게 같습니다. 특별한 날이라는 신호가 사라집니다.'],
+  op:[['놋쇠색','#C7A160','brass gold','불빛이 닿은 듯 은은하게 귀해 보입니다.'],['와인색','#C0606C','muted wine red','저녁 약속이 떠오르는 느낌입니다.'],['은빛','#B9C2C0','soft silver','차갑고 현대적으로 바뀝니다.']],
+  u:['간판 벽, 포스터 바탕, 포장 상자','그림 뒤의 빛, 안쪽 면','가게 이름과 제목','테두리의 가는 선, 명함의 이름'],no:'넓은 면. 선보다 굵어지면 화려하기만 합니다.'},
+ doodle:{lab:'포인트 색',off:['#8E8A80','정겹지만 그리다 만 그림 같습니다. 메모와 화살표가 눈에 띄지 않습니다.','#6A665E'],
+  op:[['분홍 크레용','#D9486E','crayon pink','기분 좋은 장난기가 생깁니다.','#B52F55'],['파랑 크레용','#3E6FD0','crayon blue','공책에 적은 메모처럼 친근합니다.','#2F5BB5'],['초록 크레용','#3F9460','crayon green','텃밭과 화분이 떠오릅니다.','#2C7548']],
+  u:['포스터와 메뉴판 바탕, 명함 뒷면','그림 뒤 색칠, 가게 벽, 명함 앞면','가게 이름, 제목, 그림의 선','화살표와 메모, 차양, 그림의 몸통'],no:'가격과 영업시간. 연필색으로 적어야 읽힙니다.'},
 };
 const KEYS=Object.keys(M);
 /* 업종마다 먼저 권하는 분위기 */
 const REC={cafe:['hand','fresh','doodle'],beauty:['calm','deep'],pro:['calm','clear'],edu:['clear','cheer'],flower:['fresh','doodle','deep'],maker:['clear','calm']};
 
-const S={name:'',ind:'cafe',mood:'hand'};
+const S={name:'',ind:'cafe',mood:'hand',ac:1,pv:1}; /* ac 포인트 색 번호(0은 뺌), pv 프롬프트에 포인트 색 넣기 */
 const ids=new Set(KEYS);
 const saved=(()=>{try{return JSON.parse(localStorage.getItem('mm-ref')||'{}')}catch{return{}}})();
-const take=o=>{if(!o)return;if(typeof o.name==='string')S.name=o.name.slice(0,12);if(IND[o.ind])S.ind=o.ind;if(ids.has(o.mood))S.mood=o.mood};
+const take=o=>{if(!o)return;if(typeof o.name==='string')S.name=o.name.slice(0,12);if(IND[o.ind])S.ind=o.ind;if(ids.has(o.mood))S.mood=o.mood;if([0,1,2,3].includes(o.ac))S.ac=o.ac}
+const pick=k=>{if(S.mood!==k)S.ac=1;S.mood=k};
+/* 그림 속 기본 포인트 색을 고른 색으로 바꾼다 */
+const sw=t=>{const a=A[S.mood],d=a.op[0],to=S.ac?a.op[S.ac-1]:[0,a.off[0],0,0,a.off[2]];t=t.split(d[1]).join(to[1]);return d[4]?t.split(d[4]).join(to[4]):t};
+const pal=()=>{const a=A[S.mood],c=M[S.mood].c;return c.map((x,i)=>i<3?[...x,i]:S.ac?[x[0]==='글자'?'받쳐 주는 색':'포인트',a.op[S.ac-1][0],a.op[S.ac-1][1],x[3],i]:0).filter(Boolean)};
 const nm=()=>S.name.trim()||IND[S.ind].ex;
 /* 글자 수에 맞춰 크기를 줄인다 (한글 1, 영문·숫자 .6, 빈칸 .35) */
 const len=s=>[...s].reduce((n,c)=>n+(c===' '?.35:/[\x21-\x7e]/.test(c)?.62:1),0);
@@ -326,25 +360,33 @@ function cards(){
 }
 
 const light=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return v[0]*.299+v[1]*.587+v[2]*.114>150};
-const prompt=()=>`Vertical 3:4 poster background. ${IND[S.ind].p[0].toUpperCase()+IND[S.ind].p.slice(1)}. ${M[S.mood].p[0].toUpperCase()+M[S.mood].p.slice(1)}. Color palette: ${M[S.mood].c.map(c=>c[2]).join(', ')}. Place the object in the lower half and keep the upper half empty for a headline. Absolutely no text, no letters, no logos, no watermark, no people.`;
-const memo=()=>`가게 이름: ${S.name.trim()||'(아직 정하지 못했어요)'}\n업종: ${IND[S.ind].n}\n원하는 느낌: ${M[S.mood].n}\n필요한 것: 로고, 간판, 포스터, 명함 중에서 상담하며 정하고 싶어요.`;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const EN={'바탕':'background','보조':'supporting surfaces','주인공':'main color of the object','글자':'darkest details'};
+const prompt=()=>{const m=M[S.mood],a=A[S.mood],o=a.op[(S.ac||1)-1],roles=m.c.slice(0,3).map(c=>`${c[2]} for the ${S.mood==='deep'&&c[0]==='글자'?'small highlights':EN[c[0]]}`);
+ return `Vertical 3:4 poster background. ${cap(IND[S.ind].p)}. ${cap(m.p)}.\n\nColor roles: ${roles.join(', ')}${S.pv?`, and ${o[1]} (${o[2]}) ${S.mood==='cheer'?'as the grounding dark color on the object only':'as a single accent on one small part of the object, nowhere else'}`:''}. Use only these ${S.pv?'four':'three'} colors${S.pv?'':', with no accent color'}. Do not add other hues.\n\nPlace the object in the lower half and keep the upper half empty for a headline. Absolutely no text, no letters, no logos, no watermark, no people.`};
+const memo=()=>`가게 이름: ${S.name.trim()||'(아직 정하지 못했어요)'}\n업종: ${IND[S.ind].n}\n원하는 느낌: ${M[S.mood].n}\n${A[S.mood].lab}: ${S.ac?A[S.mood].op[S.ac-1].slice(0,2).join(' '):'쓰지 않기'}\n필요한 것: 로고, 간판, 포스터, 명함 중에서 상담하며 정하고 싶어요.`;
 
 function draw(){
- const m=M[S.mood],n=nm(),r=REC[S.ind];
+ const k0=S.mood,m=M[k0],a=A[k0],n=nm(),r=REC[S.ind];
  $('name').placeholder='예: '+IND[S.ind].ex;
  $('ind').innerHTML=Object.entries(IND).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===S.ind}">${v.n}</button>`).join('');
- $('shop').innerHTML=front();$('shop').setAttribute('aria-label',`${m.n} 분위기로 꾸민 ${n} 가게 앞 그림`);
+ $('shop').innerHTML=sw(front());$('shop').setAttribute('aria-label',`${m.n} 분위기로 꾸민 ${n} 가게 앞 그림`);
  $('mo').innerHTML=[...r,...KEYS.filter(k=>!r.includes(k))].map(k=>{const x=M[k],F=FRONT[k],bg=k==='hand'?'#3A2117':k==='cheer'?'#F2601C':F.wall,fg=k==='cheer'?'#FFF5E6':F.sign;
   return `<button type="button" data-k="${k}" aria-pressed="${k===S.mood}"><i style="background:${bg};color:${fg};font-family:${x.f},sans-serif;font-weight:${x.w};letter-spacing:${x.ls}em;font-size:${fit(n,135,29,x.ls)}px">${esc(n)}</i><span>${x.n}${r.includes(k)?`<em>${IND[S.ind].n} 추천</em>`:''}</span></button>`}).join('');
  $('band').style.cssText=`--m1:${m.band};--mt:${m.t}`;
  $('mt').textContent=`${m.n} ${n}`;$('ms').textContent=m.d;
- $('po').innerHTML=poster();$('po').style.color=m.c.find(c=>c[0]==='글자')?.[2]||m.t;$('po').setAttribute('aria-label',`${n} 포스터 예시: ${IND[S.ind].h.join(' ')}`);
- $('nc').innerHTML=cards();
+ $('po').innerHTML=sw(poster());$('po').style.color=k0==='cheer'?m.t:m.c.find(c=>c[0]==='글자')?.[2]||m.t;$('po').setAttribute('aria-label',`${n} 포스터 예시: ${IND[S.ind].h.join(' ')}`);
+ $('nc').innerHTML=sw(cards());
+ $('ah').textContent=`${a.lab}을 바꿔 보세요`;
+ $('ao').innerHTML=[['빼 보기'],...a.op].map((o,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===S.ac}"><i ${i?`style="background:${o[1]}"`:'class="x"'}></i>${o[0]}</button>`).join('');
+ $('an').textContent=S.ac?a.op[S.ac-1][3]:a.off[1];
  $('tip').innerHTML=m.tip.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
- $('co').innerHTML=m.c.map(([a,b,h,w])=>`<button type="button" data-h="${h}" style="width:${Math.max(w,13)}%;background:${h};color:${light(h)?'#222831':'#fff'}" aria-label="${a} ${b} ${h} 복사"><span>${a}</span><b>${b}</b><span>${h}</span></button>`).join('');
+ $('co').innerHTML=pal().map(([a,b,h,w])=>`<button type="button" data-h="${h}" style="width:${Math.max(w,13)}%;background:${h};color:${light(h)?'#222831':'#fff'}" aria-label="${a} ${b} ${h} 복사"><span>${a}</span><b>${b}</b><span>${h}</span></button>`).join('');
+ $('us').innerHTML=pal().map(([x,b,h,w,i])=>`<li><i style="background:${h}"></i><div><b>${b}</b><em>쓸 곳: ${a.u[i]}</em>${i===3?`<em class="n">피할 곳: ${a.no}</em>`:''}</div></li>`).join('');
  $('fo').innerHTML=m.fo.map(([a,b,u])=>{const t=a==='Cormorant Garamond'?'Since 2027':IND[S.ind].h[1];return `<li><b style="font-family:'${a}'${a==='Pretendard'?",'Pretendard Variable'":''},sans-serif">${t}</b><p>${a} · ${b} <a href="${u?'https://fonts.google.com/specimen/'+u:'https://github.com/orioncactus/pretendard'}" target="_blank" rel="noopener">받으러 가기</a></p></li>`}).join('');
  $('no').innerHTML=m.no.map(t=>{const j=t.indexOf('. ')+1;return `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#B5412B"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></svg><b>${t.slice(0,j)}</b>${t.slice(j)}</li>`}).join('');
  $('tx').textContent=prompt();
+ $('pv').innerHTML=[[0,`${a.lab} 뺀 버전`],[1,`${a.op[(S.ac||1)-1][0]} 넣은 버전`]].map(([v,t])=>`<button type="button" data-k="${v}" aria-pressed="${v===S.pv}">${t}</button>`).join('');
  if($('wk').dataset.m!==S.mood){$('wk').dataset.m=S.mood;$('wk').innerHTML=m.wk.map(([f,t,c])=>`<figure><img src="/assets/works/b-${f}.jpg" alt="${t} 로고와 간판, 명함, 쇼핑백 디자인" width="1200" height="800"><figcaption>${t}${c?` · ${c}`:''}</figcaption></figure>`).join('')}
  $('ext').innerHTML=m.ext.map(([a,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${a}</a> ${d}</li>`).join('');
  $('memo').textContent=memo();
@@ -354,13 +396,15 @@ let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();toast(y?ok:'복사하지 못했습니다. 글을 길게 눌러 복사하세요.')}};
 const refocus=(box,k)=>$(box).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true});
 $('name').addEventListener('input',e=>{S.name=e.target.value;draw()});
-$('ind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ind=b.dataset.k;S.mood=REC[S.ind][0];draw();refocus('ind',S.ind)});
-$('mo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mood=b.dataset.k;draw();refocus('mo',S.mood);try{history.replaceState(null,'','#'+S.mood)}catch{}});
+$('ind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ind=b.dataset.k;pick(REC[S.ind][0]);draw();refocus('ind',S.ind)});
+$('mo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.k);draw();refocus('mo',S.mood);try{history.replaceState(null,'','#'+S.mood)}catch{}});
+$('ao').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ac=+b.dataset.k;draw();refocus('ao',S.ac)});
+$('pv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pv=+b.dataset.k;draw();refocus('pv',S.pv)});
 $('co').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b.dataset.h,`${b.dataset.h} 복사했습니다`)});
 $('cp').onclick=()=>copy(prompt(),'프롬프트를 복사했습니다');
 $('mc').onclick=()=>copy(memo(),'메모를 복사했습니다');
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.has(h)){S.mood=h;draw()}});
-const start=d=>{take(saved);const h=location.hash.slice(1);if(ids.has(h))S.mood=h;take(d);$('name').value=S.name;draw()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.has(h)){pick(h);draw()}});
+const start=d=>{take(saved);const h=location.hash.slice(1);if(ids.has(h))pick(h);take(d);$('name').value=S.name;draw()};
 start();
 }
 </script>
