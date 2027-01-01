@@ -3,6 +3,15 @@
  "items": [
   {
    "date": "2027-01-01",
+   "name": "택배 상자 속 가게 열기",
+   "desc": "평범한 택배 상자를 열면 작은 가게가 바닥부터 지어지고, 손바닥만 한 주인공이 나타나는 영상입니다. 사람은 본인이나 허락받은 성인의 사진을 쓰세요.",
+   "fit": "소품 가게, 온라인 쇼핑몰, 카페, 신제품 소개",
+   "person": "Use the attached reference image as the exact appearance reference for the adult person: same face, hairstyle, body proportions, outfit and colors. Vertical 9:16, 10 seconds, one continuous shot, realistic handheld phone look.\n\nA plain brown cardboard parcel sits on a wooden doorstep in soft morning light. Two gloved hands enter from the sides, fold the top flaps open and leave the frame. Inside is a dark, empty box.\n\nThe scene then builds in one direction only, from bottom to top. A tiny wooden floor slides into place at the base of the box. A small counter, shelves and potted plants rise from that floor. Miniature walls grow upward behind them, and finally a string of warm lights switches on along the top edge. As the light climbs, it reveals the person, now palm-sized, standing on the floor: shoes first, then the outfit, then the face. Their feet stay planted, with a soft contact shadow.\n\nCamera: a slow push-in toward the open box, then a gentle upward tilt that follows the rising light. Quiet cardboard and wood sounds.\n\nFinal frame: the tiny person looks up at the camera, smiles and gives one small wave inside the finished, glowing little shop. Hold for one second. No cuts, no duplicated limbs, no redesign of the reference, no text, no watermark.",
+   "object": "Use the attached image as the exact reference for the subject: same shape, proportions, colors and surface details. Keep any lettering or mark already on it unchanged. Vertical 9:16, 8 seconds, one continuous shot.\n\nA plain brown cardboard parcel rests on a wooden table in soft daylight. The top flaps fold open by themselves. Inside, a miniature showroom builds from bottom to top: a pale wood floor, a low round pedestal, small shelves and plants, then tiny walls and a row of warm lights along the top edge. The subject rises smoothly with the pedestal, rigid and undistorted, and settles at the center with a soft contact shadow.\n\nCamera: a slow push-in only. Realistic paper, wood and light textures.\n\nFinal second: everything stops. The complete subject stands still, front-facing, sharp and evenly lit inside the finished showroom. No cuts, no duplicate subject, no redesign of the reference, no added text, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2027-01-01",
    "name": "거대한 손으로 미니 포장마차 요리하기",
    "desc": "손바닥만 한 포장마차에서 사람 손이 작은 도구로 굽고, 자르고, 담고, 소스를 뿌리는 소리 중심의 영상입니다. 음식 사진 1장을 넣고 길이는 15초를 권합니다. 실제 메뉴와 재료나 양이 달라 보이면 광고에는 쓰지 마세요.",
    "fit": "분식·포장마차, 맛집 메뉴 소개, 식품 브랜드",
