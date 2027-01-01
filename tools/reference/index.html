@@ -146,7 +146,7 @@ h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
       <div class="ch s3" id="es" role="group" aria-label="크기"></div>
       <img id="eo" alt="">
       <button class="btn p" id="ev" type="button">이미지로 저장하기</button>
-      <p>휴대폰에서 저장이 안 되면 포스터를 길게 눌러 저장하세요. 할인 조건과 기간은 실제와 똑같이 적어야 합니다.</p>
+      <p>컴퓨터와 휴대폰 모두 저장할 수 있습니다. 할인 조건과 기간은 실제와 똑같이 적어야 합니다.</p>
     </div>
   </div>
 </div></section>
@@ -175,6 +175,14 @@ footer{background:var(--night);color:#AEBAC7;font-size:14.5px;padding:0 0 48px}f
 </main>
 <footer><div class="w"><p>화면 속 가게, 포스터, 명함은 방향을 잡기 위한 예시이며 완성된 디자인이 아닙니다. 인쇄물과 간판의 실제 색은 화면과 다를 수 있습니다. <a href="/">MIX MONG 홈페이지</a></p></div></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<style>
+#sd{border:0;border-radius:24px;padding:22px 20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:var(--ink)}#sd::backdrop{background:rgba(20,27,39,.72)}
+#sd[open]{display:grid;gap:12px;justify-items:center}#sd h3,#sd p{justify-self:start}#sd p{font-size:16px}#sd img{max-height:42vh;max-width:100%;width:auto;height:auto;box-shadow:0 8px 24px rgba(20,27,39,.22);-webkit-touch-callout:default;user-select:auto}
+#sd .btn{width:100%}#sd .btn[hidden]{display:none}#sm{font-weight:700;color:#1F5C38}#sm:empty{display:none}
+</style>
+<dialog id="sd" aria-labelledby="sh"><h3 id="sh">포스터가 준비됐습니다</h3><p id="sg"></p><img id="si" alt="저장할 포스터">
+<button class="btn p" id="sx" type="button">다른 브라우저에서 열어 저장하기</button><button class="btn p" id="sl" type="button">이미지 내려받기</button><button class="btn p" id="ss" type="button"></button><button class="btn y" id="sk" type="button">주소 복사하기</button>
+<p id="sm" role="status"></p><button class="btn" id="sc" type="button">닫기</button></dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -426,8 +434,8 @@ function draw(){
  evui();evq();
  try{localStorage.setItem('mm-ref',JSON.stringify(S))}catch{}
 }
-let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
-const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();toast(y?ok:'복사하지 못했습니다. 글을 길게 눌러 복사하세요.')}};
+let tt;const toast=t=>{if($('sd').open){$('sm').textContent=t;return}const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';($('sd').open?$('sd'):document.body).append(a);a.select();let y=false;try{y=document.execCommand('copy')}catch{}a.remove();toast(y?ok:'복사하지 못했습니다. 글을 길게 눌러 복사하세요.')}};
 const refocus=(box,k)=>$(box).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true});
 $('name').addEventListener('input',e=>{S.name=e.target.value;draw()});
 $('ind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ind=b.dataset.k;pick(REC[S.ind][0]);draw();refocus('ind',S.ind)});
@@ -440,7 +448,7 @@ $('cp').onclick=()=>copy(prompt(),'프롬프트를 복사했습니다');
 const hand=()=>{try{localStorage.setItem('mixmong-logo-brief',JSON.stringify({t:Date.now(),text:'[우리 가게 디자인 찾기에서 고른 내용]\n'+memo()}))}catch{}};
 $('go').addEventListener('click',hand);$('go').addEventListener('auxclick',hand);
 $('mc').onclick=()=>copy(memo(),'메모를 복사했습니다');
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.has(h)){pick(h);draw()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.has(h)){pick(h);draw()}else if(arrive()){$('name').value=S.name;draw()}});
 /* ── 행사 포스터: 캔버스에 그려 이미지로 저장한다 ── */
 const KIND={
  open:{n:'문 여는 날',title:'문을 엽니다',big:'',line:'첫 주에 오신 분께 작은 선물을 드립니다'},
@@ -546,9 +554,32 @@ $('es').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('en').addEventListener('input',e=>{S.name=e.target.value;$('name').value=S.name;draw()});
 for(const [i,f] of [['et','title'],['eb','big'],['el','line']])$(i).addEventListener('input',e=>{(S.ev.t[S.ev.kind]??={})[f]=e.target.value;S.ev.used=1;draw()});
 for(const [i,f] of [['ef','from'],['eu','to'],['ei','info']])$(i).addEventListener('input',e=>{S.ev[f]=e.target.value;S.ev.used=1;draw()});
+/* ── 저장: 컴퓨터는 바로 내려받고, 휴대폰은 안내 창에서 기기에 맞는 방법을 보여 준다 ── */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/.test(UA),KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/Instagram|FBAN|FBAV|Barcelona|Line\/|NAVER\(inapp|DaumApps|; wv\)/i.test(UA);
+/* 다른 브라우저에서 이어 만들 수 있게 적은 내용을 주소의 # 뒤에 담는다 (# 뒤는 서버로 가지 않는다) */
+const pack=()=>{const {name,ind,mood,ac,ev}=S,b=new TextEncoder().encode(JSON.stringify({name,ind,mood,ac,ev}));return location.origin+location.pathname+'#p='+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=h=>{if(!h.startsWith('p='))return null;try{const b=atob(h.slice(2).replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch{return null}};
+const arrive=()=>{const o=unpack(location.hash.slice(1));if(!o)return false;take(o);takeEv(o);try{history.replaceState(null,'','#'+S.mood)}catch{}setTimeout(()=>$('event').scrollIntoView(),700);return true};
+let file;
+const down=()=>{const a=document.createElement('a'),url=URL.createObjectURL(file);a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)};
+const canShare=()=>{try{return !!navigator.canShare&&navigator.canShare({files:[file]})}catch{return false}};
 $('ev').onclick=async()=>{if(!S.name.trim()){toast('가게 이름을 먼저 적어 주세요');$('en').focus();return}if($('ee').textContent){toast('날짜를 확인해 주세요');$('eu').focus();return}
- const z=SIZE[S.ev.size],b=$('ev');b.disabled=true;b.textContent='그리는 중';try{const c=await paint(z[2],z[3]);const bl=await new Promise(r=>c.toBlob(r,'image/png'));const a=document.createElement('a'),url=URL.createObjectURL(bl);a.href=url;a.download=`${nm()}_${evt('title')||KIND[S.ev.kind].n}_${z[1].replace(':','x')}.png`.replace(/[\\/:*?"<>|]/g,'');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('포스터를 저장했습니다')}catch{toast('저장하지 못했습니다. 포스터를 길게 눌러 저장하세요.')}b.disabled=false;b.textContent='이미지로 저장하기'};
-const start=d=>{take(saved);takeEv(saved);const h=location.hash.slice(1);if(ids.has(h))pick(h);take(d);takeEv(d);$('name').value=S.name;draw()};
+ const z=SIZE[S.ev.size],b=$('ev');b.disabled=true;b.textContent='그리는 중';
+ try{const c=await paint(z[2],z[3]),bl=await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/png'));
+  file=new File([bl],`${nm()}_${evt('title')||KIND[S.ev.kind].n}_${z[1].replace(':','x')}.png`.replace(/[\\/:*?"<>|]/g,''),{type:'image/png'});
+  if(!PHONE){down();toast('포스터를 저장했습니다. 내려받은 파일을 확인하세요.')}
+  else{const sh=canShare();$('si').src=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(bl)});
+   $('sm').textContent='';$('sx').hidden=!KAKAO;$('sk').hidden=!INAPP;$('ss').hidden=!sh;$('ss').textContent=IOS?'사진첩에 저장하기':'카카오톡 등으로 보내기';$('sl').hidden=INAPP||(IOS&&sh);
+   $('ss').className=IOS&&!KAKAO?'btn p':'btn';
+   $('sg').textContent=KAKAO?'카카오톡 안에서는 저장이 막힐 수 있습니다. 아래 버튼으로 열면 적은 내용 그대로 이어집니다.':INAPP?(sh?'버튼을 눌러 저장하세요. 안 되면 주소를 복사해 '+(IOS?'사파리':'크롬')+'에 붙여 넣으면 적은 내용 그대로 이어집니다.':'이 앱 안에서는 저장이 막힐 수 있습니다. 주소를 복사해 '+(IOS?'사파리':'크롬')+'에 붙여 넣으면 적은 내용 그대로 이어집니다.'):IOS&&sh?'버튼을 누른 뒤 ‘이미지 저장’을 고르면 사진첩에 들어갑니다. 아래 그림을 길게 눌러도 됩니다.':'내려받으면 갤러리나 다운로드 폴더에 들어갑니다. 아래 그림을 길게 눌러도 됩니다.';
+   $('sd').showModal?$('sd').showModal():$('sd').setAttribute('open','')}
+ }catch(e){console.error(e);toast('포스터를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.')}b.disabled=false;b.textContent='이미지로 저장하기'};
+$('sl').onclick=()=>{down();toast('내려받았습니다. 갤러리나 다운로드 폴더를 확인하세요.')};
+$('ss').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('이 앱에서는 열 수 없습니다. 그림을 길게 눌러 저장하세요.')}};
+$('sx').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(pack());toast('열리지 않으면 아래 주소를 복사해 '+(IOS?'사파리':'크롬')+'에 붙여 넣으세요.')};
+$('sk').onclick=()=>copy(pack(),`복사했습니다. ${IOS?'사파리':'크롬'}에 붙여 넣으세요.`);
+$('sc').onclick=()=>$('sd').close?$('sd').close():$('sd').removeAttribute('open');
+const start=d=>{take(saved);takeEv(saved);const h=location.hash.slice(1);if(ids.has(h))pick(h);take(d);takeEv(d);arrive();$('name').value=S.name;draw()};
 start();
 }
 </script>
