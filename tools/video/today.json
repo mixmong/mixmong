@@ -1,6 +1,30 @@
 {
- "at": "2027-01-01",
+ "at": "2027-01-02",
  "items": [
+  {
+   "date": "2027-01-02",
+   "name": "우산으로 날씨 바꾸기",
+   "desc": "노란 우산이 화면을 가렸다가 비키면 비 오던 곳이 맑아지고, 한 번 더 가리면 눈이 내립니다. 가게나 장소 사진 1장을 넣고 길이는 10초를 권합니다. 간판 글자가 바뀌면 편집 앱에서 원본 사진을 보고 바로잡으세요.",
+   "fit": "카페·가게 외관, 여행지, 계절 상품 소개",
+   "object": "Use @Image1 as the exact reference for the place: same building, stairs, railing, door, windows, colors and layout.\n\nOne continuous vertical shot from a fixed street-level viewpoint. The place in @Image1 stays in exactly the same position in the frame the whole time. Only the weather, the light and the wetness of the ground change.\n\n0-3 seconds: soft grey rain falls on the scene and the ground shines. A plain yellow umbrella with one black stripe along a single rib enters from the right, close to the lens, held by a person whose face is not seen.\n3-4 seconds: the umbrella turns toward the camera until the yellow fabric covers all four corners of the frame.\n4-6 seconds: the same umbrella, with the same black stripe, turns away to the left. The rain is gone. The same place stands under a clear blue sky with crisp sunlight and a few drying puddles.\n6-7 seconds: the umbrella swings back and covers all four corners again.\n7-10 seconds: it lifts up and out of the frame. Light snow is falling on the same place, with a thin white layer on the steps and railing and warm light in the windows. Hold this view still for the last second.\n\nCamera: completely locked, no pan, no zoom.\n\nSound: rain on fabric, a soft cloth whoosh at each cover, birds and a light breeze in the sun, then quiet falling snow. No dialogue, no music.\n\nThe weather changes only while the umbrella fully covers the lens. No visible cuts, no moving or redesigned architecture, no second umbrella, no added signs, no added text, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2027-01-02",
+   "name": "길거리 질문으로 제품 꺼내기",
+   "desc": "길거리에서 질문을 먼저 던지고, 제품은 9초쯤 뒤에 꺼내는 짧은 연출 영상입니다. 제품 사진 1장을 넣고 길이는 15초로 고르세요. [QUESTION]에는 질문, [EVERYDAY PROBLEM]에는 흔한 불편, [PRODUCT FACT]에는 확인된 제품 사실을 한국어로 적습니다. 실제 손님의 후기처럼 쓰지 말고, 올릴 때 AI로 만든 영상이라고 밝히세요.",
+   "fit": "화장품·식품·생활용품, 소상공인 제품, 인스타그램 광고",
+   "object": "Use @Image1 as the exact reference for the product: same shape, proportions, colors, label and surface details.\n\nOne continuous vertical handheld take on a busy shopping street in late afternoon light. An adult presenter in plain everyday clothes stands at eye level, about one meter from the camera. The interviewer stays off screen; only one hand holding a plain grey microphone is visible at the lower edge. People in the background are far away and out of focus.\n\n0-4 seconds: the off-screen interviewer asks in Korean: \"[QUESTION]\". The presenter listens, looks up and thinks for a moment.\n4-9 seconds: the presenter answers in Korean with a light smile: \"[EVERYDAY PROBLEM]\". No product is visible yet.\n9-13 seconds: the presenter takes the product out of a tote bag, holds it beside the face with the label to the camera, and says in Korean: \"[PRODUCT FACT]\". Fingers never cover the label.\n13-15 seconds: the presenter holds the product steady toward the camera and nods.\n\nThe presenter introduces the product and never claims to be a customer or describes personal results.\n\nCamera: ordinary phone look, small natural hand sway, one brief focus adjustment when the product appears, slightly imperfect white balance, real skin texture.\n\nSound: clear voices close to the microphone, soft street noise, distant traffic. No music.\n\nNo cuts, no extra people in focus, no duplicated limbs or fingers, no redesign of @Image1, no captions, no news or broadcaster logos, no added text, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2027-01-02",
+   "name": "뒤집힌 도시로 혼자 달려가기",
+   "desc": "하늘에 도시가 거꾸로 매달린 저녁, 모두 내려오는 언덕길을 주인공만 차를 몰고 올라갑니다. 얼굴이 잘 보이는 사진 1장을 넣고 길이는 15초를 권합니다. 본인이나 허락받은 성인의 사진을 쓰세요.",
+   "fit": "인물 사진, 직접 만든 캐릭터, 브랜드 예고 영상, 채널 인트로",
+   "person": "Use @Image1 as the exact appearance reference for the driver: same face, hairstyle, outfit, colors and proportions.\n\nOne continuous vertical cinematic shot at dusk. A second city hangs upside down in the sky, its rooftops pointing down at the streets below. Dust and warm window light drift between the two skylines. Everyone else is a distant, unrecognizable silhouette hurrying downhill. Only @Image1 drives the other way, up an empty hill road, in an old unbranded pickup truck.\n\nBegin low beside the turning front wheel on wet asphalt. Rise along the door to the open window and find the driver's face early: calm, focused, hair moving in the wind, eyes on the road and then up at the hanging city. The truck climbs, slows and stops at the top of the hill. The driver steps out, closes the door, walks to the front of the truck and looks up. The lights of the city above switch on one district at a time and reflect in the driver's eyes. The driver breathes out, turns to the camera and gives a small, confident smile.\n\nCamera: one unbroken move from the wheel to the window, a smooth follow beside the truck, then a slow arc around the driver ending in a wide view with both cities filling the frame.\n\nSound: engine hum, tires on wet road, wind, a deep distant rumble, one door closing, then near silence. No dialogue, no music.\n\nKeep the face identical from first frame to last. No cuts, no injuries, no weapons, no duplicated limbs, no redesign of @Image1, no movie characters, no brand logos, no text, no watermark.",
+   "checked": false
+  },
   {
    "date": "2027-01-01",
    "name": "택배 상자 속 가게 열기",
