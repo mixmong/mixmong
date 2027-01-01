@@ -136,8 +136,8 @@ footer{background:var(--night);color:#AEBAC7;font-size:14.5px;padding:0 0 48px}f
 #toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid #fff;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 </style>
 <section class="end"><div class="w">
-  <div><h2>고른 느낌 그대로 상담을 시작하세요</h2><p>아래 메모를 복사해 상담 신청의 ‘하고 싶은 이야기’에 붙여 넣으면 됩니다. 첫 상담 1회는 무료이고, 영업일 기준 이틀 안에 회신드립니다.</p></div>
-  <div class="memo"><pre id="memo"></pre><button class="btn y" id="mc" type="button">메모 복사하기</button><a class="btn p" href="/#contact" target="_blank" rel="noopener">상담 신청하러 가기</a></div>
+  <div><h2>고른 느낌 그대로 상담을 시작하세요</h2><p>버튼을 누르면 이 메모가 상담 신청 양식에 그대로 들어갑니다. 보내기 전에 고치거나 더 적을 수 있습니다. 첫 상담 1회는 무료이고, 영업일 기준 이틀 안에 회신드립니다.</p></div>
+  <div class="memo"><pre id="memo"></pre><a class="btn p" id="go" href="/#apply" target="_blank" rel="noopener">이 내용으로 상담 신청하기</a><button class="btn y" id="mc" type="button">메모만 복사하기</button></div>
 </div></section>
 </main>
 <footer><div class="w"><p>화면 속 가게, 포스터, 명함은 방향을 잡기 위한 예시이며 완성된 디자인이 아닙니다. 인쇄물과 간판의 실제 색은 화면과 다를 수 있습니다. <a href="/">MIX MONG 홈페이지</a></p></div></footer>
@@ -402,6 +402,9 @@ $('ao').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('pv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pv=+b.dataset.k;draw();refocus('pv',S.pv)});
 $('co').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b.dataset.h,`${b.dataset.h} 복사했습니다`)});
 $('cp').onclick=()=>copy(prompt(),'프롬프트를 복사했습니다');
+/* 홈페이지 신청 양식이 이 값을 읽어 ‘하고 싶은 이야기’에 넣고 지운다 (로고 진단과 같은 통로, 1시간 뒤 무효) */
+const hand=()=>{try{localStorage.setItem('mixmong-logo-brief',JSON.stringify({t:Date.now(),text:'[우리 가게 디자인 찾기에서 고른 내용]\n'+memo()}))}catch{}};
+$('go').addEventListener('click',hand);$('go').addEventListener('auxclick',hand);
 $('mc').onclick=()=>copy(memo(),'메모를 복사했습니다');
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.has(h)){pick(h);draw()}});
 const start=d=>{take(saved);const h=location.hash.slice(1);if(ids.has(h))pick(h);take(d);$('name').value=S.name;draw()};
