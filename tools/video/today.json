@@ -1,6 +1,30 @@
 {
- "at": "2026-12-31",
+ "at": "2027-01-01",
  "items": [
+  {
+   "date": "2027-01-01",
+   "name": "거대한 손으로 미니 포장마차 요리하기",
+   "desc": "손바닥만 한 포장마차에서 사람 손이 작은 도구로 굽고, 자르고, 담고, 소스를 뿌리는 소리 중심의 영상입니다. 음식 사진 1장을 넣고 길이는 15초를 권합니다. 실제 메뉴와 재료나 양이 달라 보이면 광고에는 쓰지 마세요.",
+   "fit": "분식·포장마차, 맛집 메뉴 소개, 식품 브랜드",
+   "object": "Use @Image1 as the exact reference for the finished dish: same ingredients, colors, sauce and plating.\n\nOne continuous vertical macro shot. A palm-sized street food cart stands on real pavement at dusk, with soft, out-of-focus street lights far behind. The cart, grill, tools and food all stay miniature. Two normal adult human hands, five fingers each, work from the sides of the frame and look enormous beside the cart.\n\n0-3 seconds: a fingertip turns a tiny knob, a small steady flame lights under the grill plate, and the fingers lay the raw ingredients on it with tiny tongs.\n3-7 seconds: the food sizzles. The edges brown gradually, small oil bubbles pop, a little thin steam rises, and the tongs turn each piece once.\n7-10 seconds: the same cooked pieces move to a tiny wooden board and a miniature knife slices them cleanly. The number of pieces stays consistent.\n10-13 seconds: the fingers place the pieces into a tiny serving dish in the order seen in @Image1, then a thin stream of sauce falls from a small bottle and runs down naturally.\n13-15 seconds: the hands slide the finished dish to the front of the cart and leave the frame. The dish matches @Image1 and the last second is still, with only steam moving.\n\nCamera: very close, shallow depth of field, one slow glide along the cart that follows the cooking from grill to board to dish.\n\nSound: close and detailed sizzling, a light knife tap on wood, a soft sauce pour, faint distant street ambience. No dialogue, no music.\n\nNo cuts, no change of scale, no ingredients appearing from nowhere, no extra fingers, no large flames, no heavy smoke, no readable text, no brand logos, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2027-01-01",
+   "name": "작은 상자가 미니 가게로 열리기",
+   "desc": "손가락으로 작은 상자의 버튼을 누르면 벽과 지붕이 펼쳐지며 불 켜진 미니 가게가 나타납니다. 가게 사진 1장을 넣고 길이는 10초를 권합니다. 간판과 메뉴 글자는 비워 두었으니 편집 앱에서 넣으세요.",
+   "fit": "카페·베이커리, 작은 가게 소개, 상세페이지 첫 화면",
+   "object": "Use @Image1, a photo of a real shop, as the reference for the miniature shop: same wall colors, materials, counter style, lighting mood and main products.\n\nOne continuous vertical macro shot on a real wooden table in soft daylight. A plain closed box, small enough to sit in a palm, stands in the center with one round button on its front. The box and everything inside stay miniature; the hand is a normal adult human hand with five fingers and looks enormous beside it.\n\n0-2 seconds: a hand enters from the right and one fingertip presses the button. It clicks down and a thin line of warm light runs along the seams of the box.\n2-6 seconds: the box opens mechanically, one part after another. The lid splits and tilts back into a roof, the front panel folds down into a small terrace, and the side walls swing out on visible hinges. A counter slides forward, shelves rise, and stools flip up from the floor. Every part is attached to the box and comes out of it; nothing appears from empty air.\n6-8 seconds: tiny lamps switch on from back to front and the finished miniature shop glows, with tiny products lined up on the counter. Signs and menu boards are blank.\n8-10 seconds: thumb and index finger gently pick up one tiny product and lift it toward the lens. The shop stays still behind it.\n\nCamera: low tabletop close-up, one slow push-in during the opening, then a focus shift to the product in the fingers.\n\nSound: a crisp button click, small hinges and sliding wood, soft lamp clicks, quiet room tone. No dialogue, no music.\n\nNo cuts, no morphing, no change of scale, no extra fingers, no people inside the shop, no readable text, no brand logos, no watermark.",
+   "checked": false
+  },
+  {
+   "date": "2027-01-01",
+   "name": "입자가 모여 로고 되기",
+   "desc": "빈 화면에 흩어진 빛 입자가 모여 로고가 되는 인트로입니다. 길이는 5초를 권합니다. 영상 AI가 로고를 조금 바꿔 그릴 수 있으니, 편집할 때 마지막 장면에 원본 로고 파일을 겹쳐 마무리하세요.",
+   "fit": "로고 인트로·아웃트로, 릴스 시작 화면, 브랜드 소개",
+   "object": "Use @Image1 as the exact final image of this video: same logo shape, proportions, colors, position, size and plain background.\n\nOne continuous vertical shot, flat and front-facing. The video opens on the empty background of @Image1 with no logo visible. The background color never changes.\n\n0-1 second: a few fine glowing particles, in the colors of the logo only, drift in from the edges of the frame.\n1-3 seconds: thousands more follow, pulled inward along smooth curved paths. They settle first along the outer contour, so the outline of the logo becomes readable, then fill the inside evenly from the edges toward the center.\n3-4 seconds: the last particles slot into place, the grain disappears, and the surface becomes the clean, solid logo of @Image1. One soft glint passes across it.\n4-5 seconds: the finished logo is completely still and matches @Image1 exactly, with no loose particles left.\n\nCamera: fully locked. No zoom, no tilt, no rotation, no perspective, no 3D extrusion.\n\nSound: a soft airy shimmer that gathers and rises, then one short, clean chime as the logo locks. No voice, no music.\n\nNo cuts, no redesign of the logo, no changed or invented letters, no extra shapes, no smoke, no added text, no watermark.",
+   "checked": false
+  },
   {
    "date": "2026-12-31",
    "name": "패션쇼 맨 앞줄에서 눈 맞추기",
